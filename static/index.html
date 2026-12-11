@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>정글 익명 게시판</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>정글 익명 게시판</h1>
+    <a class="button" href="write.html">글쓰기</a>
+  </header>
+
+  <p id="message" class="error"></p>
+  <ul id="post-list"></ul>
+  <nav id="pagination"></nav>
+
+  <script src="app.js"></script>
+  <script>
+    // 해당 페이지를 받아와 목록과 페이지 버튼만 다시 그린다 (화면 새로고침 없음)
+    async function loadPage(page) {
+      const message = document.getElementById("message");
+      try {
+        const data = await api(`/api/posts?page=${page}&size=10`);
+        message.textContent = "";
+        renderPosts(data.posts);
+        renderPagination(data.page, data.total_pages);
+      } catch (error) {
+        message.textContent = error.message;
+      }
+    }
+
+    function renderPosts(posts) {
+      const list = document.getElementById("post-list");
+      list.replaceChildren(); // 이전 목록 지우기
+      for (const post of posts) {
+        const item = document.createElement("li");
+        const link = makeElement("a", post.title);
+        link.href = `post.html?id=${post.id}`;
+        item.append(
+          link,
+          makeElement("span", ` [댓글 ${post.comment_count}]`),
+          makeElement("div", metaText(post), "meta"),
+        );
+        list.append(item);
+      }
+    }
+
+    function renderPagination(current, totalPages) {
+      const nav = document.getElementById("pagination");
+      nav.replaceChildren();
+
+      function addButton(label, page, disabled) {
+        const button = makeElement("button", label);
+        button.disabled = disabled;
+        button.addEventListener("click", () => loadPage(page));
+        nav.append(button);
+        return button;
+      }
+
+      addButton("이전", current - 1, current <= 1);
+      for (let page = 1; page <= totalPages; page++) {
+        const button = addButton(page, page, false);
+        if (page === current) button.className = "current";
+      }
+      addButton("다음", current + 1, current >= totalPages);
+    }
+
+    loadPage(1);
+  </script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>글쓰기</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a href="index.html">← 목록</a>
+  <h1>글쓰기</h1>
+
+  <form id="write-form">
+    <label>제목 <input id="title" type="text"></label>
+    <label>본문 <textarea id="body" rows="10"></textarea></label>
+    <label>랩 <select id="lab"></select></label>
+    <label>카테고리 <select id="category"></select></label>
+    <label>태그 (쉼표로 구분, 최대 5개) <input id="tags" type="text" placeholder="malloc, C언어"></label>
+
+    <p id="message" class="error"></p>
+    <button type="submit">저장</button>
+    <button type="button" disabled>AI로 점검</button> <span class="meta">(준비 중)</span>
+  </form>
+
+  <script src="app.js"></script>
+  <script>
+    const $ = (id) => document.getElementById(id);
+
+    api("/api/options").then((options) => {
+      fillSelect($("lab"), options.labs);
+      fillSelect($("category"), options.categories);
+    });
+
+    $("write-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const button = event.submitter;
+      button.disabled = true;
+      $("message").textContent = "";
+
+      // "a, b,, c" -> ["a", "b", "c"]
+      const tags = $("tags").value.split(",").map((tag) => tag.trim()).filter(Boolean);
+
+      try {
+        const post = await postJson("/api/posts", {
+          title: $("title").value,
+          body: $("body").value,
+          lab: $("lab").value,
+          category: $("category").value,
+          tags: tags,
+        });
+        location.href = `post.html?id=${post.id}`; // 저장한 글로 이동
+      } catch (error) {
+        $("message").textContent = error.message; // 400 오류 메시지 표시
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

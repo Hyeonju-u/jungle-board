@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>게시글</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a href="index.html">← 목록</a>
+  <p id="message" class="error"></p>
+
+  <!-- 글을 불러오기 전까지는 숨겨 둔다 -->
+  <main id="content" hidden>
+    <h1 id="title"></h1>
+    <div id="meta" class="meta"></div>
+    <p id="body" class="body"></p>
+
+    <button disabled>AI 요약</button> <span class="meta">(준비 중)</span>
+
+    <h2>댓글</h2>
+    <ul id="comment-list"></ul>
+
+    <form id="comment-form">
+      <select id="lab" aria-label="랩"></select>
+      <textarea id="comment-body" rows="3" placeholder="댓글 내용" aria-label="댓글 내용"></textarea>
+      <p id="form-error" class="error"></p>
+      <button type="submit">등록</button>
+    </form>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    const postId = new URLSearchParams(location.search).get("id");
+    const $ = (id) => document.getElementById(id);
+
+    // 글과 댓글을 받아와 화면에 그린다. 댓글 등록 후에도 다시 호출한다
+    async function loadPost() {
+      // id가 숫자가 아니면 서버에 물어볼 필요 없이 없는 글이다
+      if (!/^\d+$/.test(postId)) {
+        $("message").textContent = "존재하지 않거나 숨김 처리된 글입니다";
+        return;
+      }
+      try {
+        const post = await api(`/api/posts/${postId}`);
+        $("title").textContent = post.title;
+        $("meta").textContent = metaText(post);
+        $("body").textContent = post.body;
+        renderComments(post.comments);
+        $("content").hidden = false;
+      } catch (error) {
+        $("content").hidden = true;
+        $("message").textContent =
+          error.status === 404 ? "존재하지 않거나 숨김 처리된 글입니다" : error.message;
+      }
+    }
+
+    function renderComments(comments) {
+      const list = $("comment-list");
+      list.replaceChildren();
+      for (const comment of comments) {
+        const item = document.createElement("li");
+        item.append(
+          makeElement("div", `${comment.author} · ${comment.lab} · ${formatDate(comment.created_at)}`, "meta"),
+          makeElement("div", comment.body, "body"),
+        );
+        list.append(item);
+      }
+    }
+
+    $("comment-form").addEventListener("submit", async (event) => {
+      event.preventDefault(); // 폼 기본 동작(페이지 이동) 막기
+      const button = event.submitter;
+      button.disabled = true; // 연속 클릭으로 두 번 등록되는 것 방지
+      $("form-error").textContent = "";
+      try {
+        await postJson(`/api/posts/${postId}/comments`, {
+          lab: $("lab").value,
+          body: $("comment-body").value,
+        });
+        $("comment-body").value = "";
+        await loadPost(); // 댓글 목록 새로고침
+      } catch (error) {
+        $("form-error").textContent = error.message;
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    api("/api/options").then((options) => fillSelect($("lab"), options.labs));
+    loadPost();
+  </script>
+</body>
+</html>

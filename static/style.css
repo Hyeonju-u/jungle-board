@@ -1,0 +1,30 @@
+body {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 16px;
+  font-family: sans-serif;
+  line-height: 1.6;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+ul { list-style: none; padding: 0; }
+li { padding: 10px 0; border-bottom: 1px solid #ddd; }
+
+.meta { color: #666; font-size: 0.85rem; }
+.body { white-space: pre-wrap; overflow-wrap: anywhere; } /* 줄바꿈 유지 */
+.error { color: #c00; }
+
+label { display: block; margin-bottom: 12px; }
+input[type="text"], textarea { display: block; box-sizing: border-box; width: 100%; font: inherit; }
+#comment-form textarea { margin-top: 8px; }
+
+.button, button { padding: 4px 12px; border: 1px solid #888; border-radius: 4px; background: #f4f4f4; color: #000; font: inherit; text-decoration: none; cursor: pointer; }
+button:disabled { color: #999; cursor: default; }
+
+#pagination { display: flex; justify-content: center; gap: 4px; margin-top: 16px; }
+#pagination .current { font-weight: bold; border-color: #000; }
