@@ -100,27 +100,37 @@ def list_posts():
     size = min(size, 50)
     offset = (page - 1) * size  # 앞 페이지의 글 수만큼 건너뛴다
 
+    # category는 선택 사항. 없으면 전체 글을 보여준다
+    where = "p.status = 'visible'"
+    params = []
+    category = request.args.get("category")
+    if category:
+        if category not in CATEGORIES:
+            return error(f"category: {', '.join(CATEGORIES)} 중 하나여야 합니다", 400)
+        where += " AND p.category = ?"  # 값은 ?로 넘긴다
+        params.append(category)
+
     conn = get_connection()
     try:
-        # 2. 전체 개수 (페이지 수 계산용)
+        # 2. 조건에 맞는 글 개수 (페이지 수 계산용)
         total = conn.execute(
-            "SELECT COUNT(*) FROM posts WHERE status = 'visible'"
+            f"SELECT COUNT(*) FROM posts p WHERE {where}", params
         ).fetchone()[0]
 
         # 3. 이번 페이지의 글. 댓글 수는 서브쿼리로 함께 센다
         rows = []
         if offset < total:
             rows = conn.execute(
-                """
+                f"""
                 SELECT p.id, p.title, p.author, p.lab, p.category, p.tags, p.created_at,
                        (SELECT COUNT(*) FROM comments c
                          WHERE c.post_id = p.id AND c.status = 'visible') AS comment_count
                   FROM posts p
-                 WHERE p.status = 'visible'
+                 WHERE {where}
                  ORDER BY p.created_at DESC, p.id DESC
                  LIMIT ? OFFSET ?
                 """,
-                (size, offset),
+                (*params, size, offset),
             ).fetchall()
     finally:
         conn.close()

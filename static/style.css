@@ -27,4 +27,5 @@ input[type="text"], textarea { display: block; box-sizing: border-box; width: 10
 button:disabled { color: #999; cursor: default; }
 
 #pagination { display: flex; justify-content: center; gap: 4px; margin-top: 16px; }
-#pagination .current { font-weight: bold; border-color: #000; }
+#categories { display: flex; gap: 4px; }
+#categories .current, #pagination .current { font-weight: bold; border-color: #000; }
