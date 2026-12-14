@@ -11,11 +11,13 @@ EMBED_MODEL = os.getenv("EMBED_MODEL", "bge-m3")
 
 def generate(prompt: str, think: bool = False) -> str:
     """글 → 글. LLM에게 프롬프트를 보내고 답변 글만 돌려준다."""
-    body = { "model":GEN_MODEL,
-            "prompt":prompt,
-            "stream":False,
-            "think":think,
-        }
+    body = {
+    "model": GEN_MODEL,
+    "prompt": prompt,
+    "stream": False,
+    "think": think,
+    "keep_alive": "30m",     # ← 추가
+}
     res = requests.post(f"{OLLAMA_URL}/api/generate", json=body, timeout=120)
     res.raise_for_status()   # 4xx, 5xx 응답이면 여기서 에러를 냄
     data = res.json()
