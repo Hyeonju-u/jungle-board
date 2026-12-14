@@ -29,3 +29,8 @@ button:disabled { color: #999; cursor: default; }
 #pagination { display: flex; justify-content: center; gap: 4px; margin-top: 16px; }
 #categories { display: flex; gap: 4px; }
 #categories .current, #pagination .current { font-weight: bold; border-color: #000; }
+
+.top { text-align: right; }
+#ask-form { display: flex; gap: 4px; }
+#ask-form input { flex: 1; }
+.notice { background: #eee; color: #555; padding: 12px; border-radius: 4px; }

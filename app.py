@@ -4,7 +4,9 @@ from datetime import datetime
 
 from flask import Flask, jsonify, request
 
+import rag
 from db import CATEGORIES, LABS, create_tables, get_connection
+from rag_index import index_post
 
 # static_url_path="" 이면 static/post.html 을 /post.html 주소로 열 수 있다
 app = Flask(__name__, static_folder="static", static_url_path="")
@@ -70,6 +72,14 @@ def check_lab(data):
     if data.get("lab") not in LABS:
         return f"lab: {', '.join(LABS)} 중 하나를 선택해야 합니다"
     return None
+
+
+def reindex(post_id):
+    """저장한 글을 다시 색인한다. 실패해도 저장은 이미 끝났으므로 경고만 남긴다."""
+    try:
+        index_post(post_id)
+    except Exception as e:  # Ollama가 꺼져 있어도 글쓰기는 되어야 한다
+        app.logger.warning("글 %s 재색인 실패: %s", post_id, e)
 
 
 # ---------- 화면 ----------
@@ -208,6 +218,7 @@ def create_post():
     finally:
         conn.close()
 
+    reindex(row["id"])  # 새 글도 검색되도록 색인
     return jsonify(post_to_dict(row)), 201
 
 
@@ -238,15 +249,34 @@ def create_comment(post_id):
     finally:
         conn.close()
 
+    reindex(post_id)  # 댓글도 문서에 들어가므로 글을 다시 색인
     return jsonify(dict(row)), 201
+
+
+@app.post("/api/rag/ask")
+def rag_ask():
+    data = read_json_object()
+    if data is None:
+        return error("요청 본문은 JSON 객체여야 합니다", 400)
+    question = data.get("question")
+    if not isinstance(question, str) or not 2 <= len(question.strip()) <= 300:
+        return error("question: 공백을 제외하고 2~300자여야 합니다", 400)
+
+    try:
+        return jsonify(rag.ask(question.strip()))
+    except NotImplementedError:
+        return error("RAG 검색이 아직 구현되지 않았습니다", 501)
+    except Exception:
+        # 원인은 콘솔에 남긴다. rag.py를 작성하다 난 버그도 여기로 온다
+        app.logger.exception("RAG 질문 처리 실패")
+        return error("AI 서버에 연결할 수 없습니다. Ollama 실행 여부를 확인하세요", 503)
 
 
 # ---------- 아직 구현하지 않는 API ----------
 
-@app.post("/api/rag/ask")
 @app.post("/api/agent/run")
 def not_implemented():
-    return error("Day 3/5에 구현 예정", 501)
+    return error("Day 5에 구현 예정", 501)
 
 
 # seed.py를 실행하지 않았어도 테이블은 있도록 시작할 때 만든다

@@ -1,4 +1,5 @@
 """DB 연결과 테이블 생성을 담당하는 파일."""
+import json
 import os
 import sqlite3
 
@@ -49,4 +50,39 @@ def create_tables(conn):
                        CHECK (status IN ('visible', 'review', 'blocked')),
             created_at TEXT NOT NULL
         );
+
+        -- RAG 검색용: 글을 조각으로 나누고 조각마다 임베딩을 저장한다
+        CREATE TABLE IF NOT EXISTS chunks (
+            id          INTEGER PRIMARY KEY AUTOINCREMENT,
+            post_id     INTEGER NOT NULL REFERENCES posts(id),
+            chunk_index INTEGER NOT NULL,        -- 이 글의 몇 번째 조각인지 (0부터)
+            chunk_text  TEXT NOT NULL,           -- 임베딩한 원문 조각
+            embedding   TEXT NOT NULL,           -- 1024개 실수의 JSON 배열 문자열
+            created_at  TEXT NOT NULL
+        );
     """)
+
+
+def get_all_chunks() -> list[dict]:
+    """검색에 쓸 모든 조각. 보이는(visible) 글의 조각만 돌려준다."""
+    conn = get_connection()
+    try:
+        # 조각에는 제목이 없으므로 posts와 JOIN해서 글 정보를 함께 가져온다.
+        # 색인한 뒤에 숨김 처리된 글도 여기서 걸러진다.
+        rows = conn.execute("""
+            SELECT c.post_id, p.title, p.category, p.lab,
+                   c.chunk_index, c.chunk_text, c.embedding
+              FROM chunks c
+              JOIN posts p ON p.id = c.post_id
+             WHERE p.status = 'visible'
+             ORDER BY c.post_id, c.chunk_index
+        """).fetchall()
+    finally:
+        conn.close()
+
+    chunks = []
+    for row in rows:
+        chunk = dict(row)
+        chunk["embedding"] = json.loads(chunk["embedding"])  # 문자열 -> list[float]
+        chunks.append(chunk)
+    return chunks

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 도우미</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="top"><a href="ask.html">AI 도우미</a></nav>
+  <a href="index.html">← 목록</a>
+  <h1>AI 도우미</h1>
+
+  <!-- form 안의 입력창에서 Enter를 누르면 submit 된다 -->
+  <form id="ask-form">
+    <input id="question" type="text" placeholder="게시판 글에 대해 물어보세요" aria-label="질문">
+    <button type="submit" id="ask-button">질문하기</button>
+  </form>
+
+  <p id="status" class="meta"></p>
+  <p id="message" class="error"></p>
+
+  <section id="result" hidden>
+    <p id="answer" class="body"></p>
+    <div id="source-section">
+      <h2>참고 게시글</h2>
+      <ul id="source-list"></ul>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+  <script>
+    const $ = (id) => document.getElementById(id);
+
+    function renderResult(data) {
+      $("answer").textContent = data.answer;
+      // 근거가 부족하면 회색 안내 박스로 보여준다
+      $("answer").classList.toggle("notice", !data.enough);
+
+      const list = $("source-list");
+      list.replaceChildren();
+      for (const source of data.sources) {
+        const item = document.createElement("li");
+        const link = makeElement("a", source.title);
+        link.href = `post.html?id=${source.post_id}`;
+        item.append(link, makeElement("span", ` 점수 ${source.score.toFixed(3)}`, "meta"));
+        list.append(item);
+      }
+      $("source-section").hidden = data.sources.length === 0;
+      $("result").hidden = false;
+    }
+
+    $("ask-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      // 버튼을 잠그면 Enter로 다시 보내는 것도 막힌다
+      $("ask-button").disabled = true;
+      $("status").textContent = "답변 생성 중...";
+      $("message").textContent = "";
+      $("result").hidden = true;
+
+      try {
+        renderResult(await postJson("/api/rag/ask", { question: $("question").value }));
+      } catch (error) {
+        $("message").textContent = error.message; // 400/501/503의 error 메시지
+      } finally {
+        $("ask-button").disabled = false;
+        $("status").textContent = "";
+      }
+    });
+  </script>
+</body>
+</html>
