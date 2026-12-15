@@ -2,6 +2,7 @@
 import json
 import os
 import sqlite3
+from datetime import datetime
 
 # 랩·카테고리 목록은 여기 한 곳에서만 정의한다.
 # 테이블 CHECK 제약, API 검증, 화면 드롭다운이 모두 이 값을 쓴다.
@@ -60,6 +61,34 @@ def create_tables(conn):
             embedding   TEXT NOT NULL,           -- 1024개 실수의 JSON 배열 문자열
             created_at  TEXT NOT NULL
         );
+
+        -- AI가 부른 tool 기록 (무슨 입력으로 불렀고, 성공했는지)
+        CREATE TABLE IF NOT EXISTS tool_logs (
+            id          INTEGER PRIMARY KEY AUTOINCREMENT,
+            tool_name   TEXT NOT NULL,
+            input_json  TEXT NOT NULL,          -- 받은 입력 그대로 (JSON 문자열)
+            ok          INTEGER NOT NULL,       -- 1 성공, 0 실패
+            error_code  TEXT,                   -- 실패 시 오류 코드
+            error       TEXT,                   -- 실패 시 오류 메시지
+            duration_ms INTEGER NOT NULL,
+            created_at  TEXT NOT NULL
+        );
+
+        -- Agent 실행 1번 = 1줄. 어떤 순서로 무엇을 했는지 남긴다
+        CREATE TABLE IF NOT EXISTS agent_runs (
+            id             INTEGER PRIMARY KEY AUTOINCREMENT,
+            request        TEXT NOT NULL,          -- 사용자 요청 원문 (점검이면 제목+본문 앞부분)
+            request_type   TEXT NOT NULL,          -- DUPLICATE_CHECK | WRITING_HELP | THREAD_SUMMARY | QUESTION
+            tools_used     TEXT NOT NULL,          -- JSON 배열, 호출 순서대로 (중복 포함)
+            steps          TEXT NOT NULL,          -- JSON 배열
+            final          TEXT NOT NULL,          -- 최종 결과 JSON
+            ok             INTEGER NOT NULL,
+            stopped_reason TEXT NOT NULL,          -- done | final | max_steps | parse_error | error
+            tool_calls     INTEGER NOT NULL,       -- tool 호출 횟수
+            llm_calls      INTEGER NOT NULL,       -- LLM 호출 횟수 (비용 지표)
+            duration_ms    INTEGER NOT NULL,
+            created_at     TEXT NOT NULL
+        );
     """)
 
 
@@ -86,3 +115,71 @@ def get_all_chunks() -> list[dict]:
         chunk["embedding"] = json.loads(chunk["embedding"])  # 문자열 -> list[float]
         chunks.append(chunk)
     return chunks
+
+
+def save_tool_log(tool_name, args, ok, error_code, error, duration_ms):
+    """tool 호출 1건을 기록한다. 실패한 호출도 남긴다."""
+    conn = get_connection()
+    try:
+        with conn:
+            conn.execute(
+                "INSERT INTO tool_logs "
+                "(tool_name, input_json, ok, error_code, error, duration_ms, created_at) "
+                "VALUES (?, ?, ?, ?, ?, ?, ?)",
+                (tool_name, json.dumps(args, ensure_ascii=False), int(ok), error_code, error,
+                 int(duration_ms), datetime.now().isoformat(timespec="seconds")),
+            )
+    finally:
+        conn.close()
+
+
+def get_recent_tool_logs(limit=20) -> list[dict]:
+    """최근 tool 기록. 새 것부터."""
+    conn = get_connection()
+    try:
+        rows = conn.execute(
+            "SELECT * FROM tool_logs ORDER BY id DESC LIMIT ?", (limit,)
+        ).fetchall()
+    finally:
+        conn.close()
+    return [dict(row) for row in rows]
+
+
+def save_agent_run(request, request_type, tools_used, steps, final, ok,
+                   stopped_reason, tool_calls, llm_calls, duration_ms):
+    """Agent 실행 1건을 저장한다. 리스트와 dict는 JSON 문자열로 바꿔 넣는다."""
+    def to_json(value):
+        return json.dumps(value, ensure_ascii=False)
+
+    conn = get_connection()
+    try:
+        with conn:
+            conn.execute(
+                "INSERT INTO agent_runs (request, request_type, tools_used, steps, final, ok, "
+                "stopped_reason, tool_calls, llm_calls, duration_ms, created_at) "
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                (request, request_type, to_json(tools_used), to_json(steps), to_json(final),
+                 int(ok), stopped_reason, tool_calls, llm_calls, int(duration_ms),
+                 datetime.now().isoformat(timespec="seconds")),
+            )
+    finally:
+        conn.close()
+
+
+def get_recent_agent_runs(limit=10) -> list[dict]:
+    """최근 Agent 실행 기록. 새 것부터."""
+    conn = get_connection()
+    try:
+        rows = conn.execute(
+            "SELECT * FROM agent_runs ORDER BY id DESC LIMIT ?", (limit,)
+        ).fetchall()
+    finally:
+        conn.close()
+
+    runs = []
+    for row in rows:
+        run = dict(row)
+        for key in ("tools_used", "steps", "final"):
+            run[key] = json.loads(run[key])
+        runs.append(run)
+    return runs

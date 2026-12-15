@@ -7,28 +7,33 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <nav class="top"><a href="ask.html">AI 도우미</a></nav>
-  <header>
-    <h1>정글 익명 게시판</h1>
-    <a class="button" href="write.html">글쓰기</a>
-  </header>
+  <!-- 오른쪽 본문 -->
+  <main class="board-main">
+    <section class="lab-cards" id="lab-cards"></section>
 
-  <nav id="categories"></nav>
-  <p id="message" class="error"></p>
-  <ul id="post-list"></ul>
-  <nav id="pagination"></nav>
+    <div class="board-head">
+      <h2 id="board-title">최근 게시글</h2>
+      <a class="button primary" href="write.html">글쓰기</a>
+    </div>
+
+    <nav id="categories"></nav>
+    <p id="message" class="error"></p>
+    <ul id="post-list" class="board-list"></ul>
+    <nav id="pagination"></nav>
+  </main>
 
   <script src="app.js"></script>
+  <script src="chatbot.js" defer></script>
   <script>
     let currentCategory = ""; // 빈 문자열이면 전체
+    let currentLab = "";      // 빈 문자열이면 전체 랩
 
-    // 해당 페이지를 받아와 목록과 페이지 버튼만 다시 그린다 (화면 새로고침 없음)
     async function loadPage(page) {
       const message = document.getElementById("message");
       try {
-        // URLSearchParams가 "Q&A"의 & 같은 문자를 안전하게 바꿔 준다
         const query = new URLSearchParams({ page: page, size: 10 });
         if (currentCategory) query.set("category", currentCategory);
+        if (currentLab) query.set("lab", currentLab);
         const data = await api(`/api/posts?${query}`);
         message.textContent = "";
         renderPosts(data.posts);
@@ -38,12 +43,48 @@
       }
     }
 
-    // "전체"와 카테고리 버튼. 누르면 그 카테고리의 1페이지를 보여준다
+    // 랩 선택: 카드와 사이드바 둘 다 이 함수를 부른다. 같은 랩을 다시 누르면 전체로
+    function selectLab(lab) {
+      currentLab = currentLab === lab ? "" : lab;
+      document.getElementById("board-title").textContent =
+        currentLab ? `${currentLab} 게시글` : "최근 게시글";
+      for (const element of document.querySelectorAll("[data-lab]")) {
+        element.classList.toggle("current", element.dataset.lab === currentLab);
+      }
+      loadPage(1);
+    }
+
+    // 위쪽 랩 카드 3개. 글 수는 size=1로 total만 받아온다
+    function renderLabCards(labs) {
+      const section = document.getElementById("lab-cards");
+      // LAB_INFO에 적은 순서(SW-AI → game → game tech)대로, 모르는 랩은 뒤에
+      const order = Object.keys(LAB_INFO);
+      const sorted = [...labs].sort((a, b) =>
+        (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99));
+      for (const lab of sorted) {
+        const info = LAB_INFO[lab] || { color: "#888", name: lab, desc: "" };
+
+        const card = makeElement("button", "", "lab-card");
+        card.dataset.lab = lab;
+        card.style.setProperty("--lab-color", info.color);
+        const logo = makeElement("div", "", "lab-logo");
+        logo.append(compassIcon([info.color], 40), makeElement("span", info.name, "lab-name"), makeElement("sup", "Lab.", "lab-sup"));
+        const count = makeElement("div", "", "lab-count");
+        card.append(logo, makeElement("div", info.desc, "lab-desc"), count);
+        card.addEventListener("click", () => selectLab(lab));
+        section.append(card);
+
+        api(`/api/posts?${new URLSearchParams({ lab: lab, size: 1 })}`)
+          .then((data) => { count.textContent = `게시글 ${data.total}개`; })
+          .catch(() => {});
+      }
+    }
+
     function renderCategories(categories) {
       const nav = document.getElementById("categories");
       for (const category of ["", ...categories]) {
-        const button = makeElement("button", category || "전체");
-        if (category === currentCategory) button.className = "current";
+        const button = makeElement("button", category || "전체", "chip");
+        if (category === currentCategory) button.classList.add("current");
         button.addEventListener("click", () => {
           currentCategory = category;
           for (const other of nav.children) other.classList.toggle("current", other === button);
@@ -55,23 +96,37 @@
 
     function renderPosts(posts) {
       const list = document.getElementById("post-list");
-      list.replaceChildren(); // 이전 목록 지우기
+      list.replaceChildren();
       for (const post of posts) {
+        const info = LAB_INFO[post.lab] || { color: "#888" };
         const item = document.createElement("li");
-        const link = makeElement("a", post.title);
+        const link = document.createElement("a");
         link.href = `post.html?id=${post.id}`;
-        item.append(
-          link,
-          makeElement("span", ` [댓글 ${post.comment_count}]`),
-          makeElement("div", metaText(post), "meta"),
-        );
+        link.className = "board-row";
+
+        const titleLine = makeElement("div", "", "row-title");
+        const badge = makeElement("span", post.lab, "lab-badge");
+        badge.style.setProperty("--lab-color", info.color);
+        titleLine.append(badge, makeElement("span", post.title));
+        if (post.comment_count > 0) {
+          titleLine.append(makeElement("span", `[${post.comment_count}]`, "row-comments"));
+        }
+
+        const tags = post.tags.map((tag) => "#" + tag).join(" ");
+        const meta = [post.author || "익명", timeAgo(post.created_at), post.category, tags]
+          .filter(Boolean).join(" · ");
+
+        link.append(titleLine, makeElement("div", meta, "meta"), makeElement("span", "›", "row-arrow"));
+        item.append(link);
         list.append(item);
       }
+      if (posts.length === 0) list.append(makeElement("li", "아직 글이 없어요.", "empty"));
     }
 
     function renderPagination(current, totalPages) {
       const nav = document.getElementById("pagination");
       nav.replaceChildren();
+      if (totalPages <= 1) return;
 
       function addButton(label, page, disabled) {
         const button = makeElement("button", label);
@@ -89,8 +144,23 @@
       addButton("다음", current + 1, current >= totalPages);
     }
 
-    api("/api/options").then((options) => renderCategories(options.categories));
-    loadPage(1);
+    // 사이드바의 랩 링크는 이 화면에서는 새로고침 없이 필터만 바꾼다
+    renderSidebar("home");
+    for (const link of document.querySelectorAll("#side-labs [data-lab]")) {
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+        selectLab(link.dataset.lab);
+      });
+    }
+
+    api("/api/options").then((options) => {
+      renderLabCards(options.labs);
+      renderCategories(options.categories);
+      // 다른 화면에서 index.html?lab=게임랩 으로 들어오면 그 랩을 골라 둔다
+      const startLab = new URLSearchParams(location.search).get("lab");
+      if (startLab && options.labs.includes(startLab)) selectLab(startLab);
+      else loadPage(1);
+    });
   </script>
 </body>
 </html>

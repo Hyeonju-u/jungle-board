@@ -2,3 +2,4 @@
 board.db
 __pycache__/
 .venv/
+.backup-lab-ui/

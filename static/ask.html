@@ -7,29 +7,47 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <nav class="top"><a href="ask.html">AI 도우미</a></nav>
-  <a href="index.html">← 목록</a>
-  <h1>AI 도우미</h1>
-
-  <!-- form 안의 입력창에서 Enter를 누르면 submit 된다 -->
-  <form id="ask-form">
-    <input id="question" type="text" placeholder="게시판 글에 대해 물어보세요" aria-label="질문">
-    <button type="submit" id="ask-button">질문하기</button>
-  </form>
-
-  <p id="status" class="meta"></p>
-  <p id="message" class="error"></p>
-
-  <section id="result" hidden>
-    <p id="answer" class="body"></p>
-    <div id="source-section">
-      <h2>참고 게시글</h2>
-      <ul id="source-list"></ul>
+  <main class="board-main ask-main">
+    <div class="ask-hero">
+      <h1>무엇이든 물어보세요</h1>
+      <p class="meta">게시판 글을 근거로 답하는 <b>질문하기(RAG)</b>와, 도구를 골라 쓰는 <b>Agent</b> 두 가지 방식이 있어요.</p>
     </div>
-  </section>
+
+    <!-- form 안의 입력창에서 Enter를 누르면 submit 된다 -->
+    <form id="ask-form">
+      <input id="question" type="text" placeholder="게시판 글에 대해 물어보세요" aria-label="질문" autocomplete="off">
+      <button type="submit" id="ask-button" class="primary">질문하기</button>
+      <button type="button" id="agent-button">Agent에게 묻기</button>
+    </form>
+
+    <div class="ask-examples" id="examples"></div>
+
+    <p id="status" class="meta status-line"></p>
+    <p id="message" class="error"></p>
+
+    <section id="result" class="result-card" hidden>
+      <div class="result-label">답변</div>
+      <p id="answer" class="body"></p>
+      <div id="source-section">
+        <div class="result-label">참고 게시글</div>
+        <ul id="source-list" class="source-list"></ul>
+      </div>
+    </section>
+
+    <section id="agent-result" class="result-card" hidden></section>
+  </main>
 
   <script src="app.js"></script>
   <script>
+    renderSidebar("ask");
+
+    // 예시 질문 칩: 누르면 입력창에 채운다
+    for (const example of ["이번 주 번개 모임 있어?", "PintOS 관련 질문 정리해줘", "중고거래 올라온 거 뭐 있어?", "malloc 질문 글 중복인지 봐줘"]) {
+      const chip = makeElement("button", example, "chip");
+      chip.type = "button";
+      chip.addEventListener("click", () => { document.getElementById("question").value = example; document.getElementById("question").focus(); });
+      document.getElementById("examples").append(chip);
+    }
     const $ = (id) => document.getElementById(id);
 
     function renderResult(data) {
@@ -50,22 +68,80 @@
       $("result").hidden = false;
     }
 
-    $("ask-form").addEventListener("submit", async (event) => {
-      event.preventDefault();
-      // 버튼을 잠그면 Enter로 다시 보내는 것도 막힌다
-      $("ask-button").disabled = true;
-      $("status").textContent = "답변 생성 중...";
+    const TYPE_LABELS = {
+      DUPLICATE_CHECK: "중복 확인", WRITING_HELP: "글쓰기 보조",
+      THREAD_SUMMARY: "댓글 요약", QUESTION: "게시판 질문",
+    };
+    const STOP_LABELS = {
+      done: "계획 완료", final: "최종 답변", max_steps: "도구 호출 한도",
+      parse_error: "답변 해석 실패", error: "오류",
+    };
+
+    // Agent 결과를 유형에 맞게 보여준다
+    function renderAgent(data) {
+      const panel = $("agent-result");
+      const final = data.final;
+      panel.replaceChildren(makeElement("p",
+        `유형: ${TYPE_LABELS[data.request_type]} · 멈춘 이유: ${STOP_LABELS[data.stopped_reason]}`, "meta"));
+
+      const text = (value) => panel.append(makeElement("p", value, "body"));
+      if (data.request_type === "DUPLICATE_CHECK" && final.duplicate) {
+        text(`중복 가능성: ${DUPLICATE_LABELS[final.duplicate]}`);
+        text(final.reason);
+        panel.append(relatedList(final.related_posts));
+        text(final.suggestion === "comment"
+          ? `${final.suggestion_target}번 글에 댓글로 질문하는 것을 추천해요`
+          : "새 글로 올려도 좋아요");
+        text(`개선된 제목: ${final.improved_title}`);
+        text(`추천 태그: ${final.suggested_tags.join(", ") || "없음"}`);
+      } else if (data.request_type === "WRITING_HELP" && final.title_candidates) {
+        text(`제목 후보:\n${final.title_candidates.map((t) => "- " + t).join("\n") || "없음"}`);
+        text(`추천 태그: ${final.suggested_tags.join(", ") || "없음"}`);
+      } else if (data.request_type === "THREAD_SUMMARY") {
+        if (final.title) panel.append(postLink(final.post_id, final.title));
+        text(final.summary || final.error);
+      } else {
+        text(final.answer || final.error || "답변이 없습니다");
+      }
+      if (final.note) panel.append(makeElement("p", final.note, "meta"));
+
+      const trace = document.createElement("div");
+      renderTrace(trace, data);
+      panel.append(trace);
+      panel.hidden = false;
+    }
+
+    // RAG 질문과 Agent 질문이 함께 쓰는 요청 처리
+    async function send(waitText, request) {
+      $("ask-button").disabled = true;   // 버튼을 잠그면 Enter로 다시 보내는 것도 막힌다
+      $("agent-button").disabled = true;
+      $("status").textContent = waitText;
       $("message").textContent = "";
       $("result").hidden = true;
+      $("agent-result").hidden = true;
 
       try {
-        renderResult(await postJson("/api/rag/ask", { question: $("question").value }));
+        await request();
       } catch (error) {
         $("message").textContent = error.message; // 400/501/503의 error 메시지
       } finally {
         $("ask-button").disabled = false;
+        $("agent-button").disabled = false;
         $("status").textContent = "";
       }
+    }
+
+    $("ask-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      send("답변 생성 중...", async () => {
+        renderResult(await postJson("/api/rag/ask", { question: $("question").value }));
+      });
+    });
+
+    $("agent-button").addEventListener("click", () => {
+      send("Agent 실행 중...", async () => {
+        renderAgent(await postJson("/api/agent/run", { mode: "auto", request: $("question").value }));
+      });
     });
   </script>
 </body>

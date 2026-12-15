@@ -7,31 +7,50 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <nav class="top"><a href="ask.html">AI 도우미</a></nav>
-  <a href="index.html">← 목록</a>
-  <p id="message" class="error"></p>
+  <main class="board-main post-main">
+    <a class="back-link" href="index.html">‹ 목록으로</a>
+    <p id="message" class="error"></p>
 
-  <!-- 글을 불러오기 전까지는 숨겨 둔다 -->
-  <main id="content" hidden>
-    <h1 id="title"></h1>
-    <div id="meta" class="meta"></div>
-    <p id="body" class="body"></p>
+    <!-- 글을 불러오기 전까지는 숨겨 둔다 -->
+    <div id="content" hidden>
+      <article class="post-card">
+        <div class="post-badges">
+          <span id="lab-badge" class="lab-badge"></span>
+          <span id="category" class="category-pill"></span>
+        </div>
+        <h1 id="title"></h1>
+        <div id="meta" class="meta"></div>
+        <div id="tags" class="tag-list"></div>
+        <p id="body" class="body post-body"></p>
+        <div class="post-actions">
+          <button class="ghost-button" disabled>✨ AI 요약</button>
+          <span class="meta">준비 중</span>
+        </div>
+      </article>
 
-    <button disabled>AI 요약</button> <span class="meta">(준비 중)</span>
+      <section class="comment-section">
+        <h2>댓글 <span id="comment-count" class="count"></span></h2>
+        <ul id="comment-list" class="comment-list"></ul>
 
-    <h2>댓글</h2>
-    <ul id="comment-list"></ul>
-
-    <form id="comment-form">
-      <select id="lab" aria-label="랩"></select>
-      <textarea id="comment-body" rows="3" placeholder="댓글 내용" aria-label="댓글 내용"></textarea>
-      <p id="form-error" class="error"></p>
-      <button type="submit">등록</button>
-    </form>
+        <form id="comment-form" class="comment-form">
+          <div class="comment-form-top">
+            <span class="meta">익명으로 작성돼요 ·</span>
+            <select id="lab" aria-label="랩"></select>
+          </div>
+          <textarea id="comment-body" rows="3" placeholder="댓글을 남겨 보세요" aria-label="댓글 내용"></textarea>
+          <div class="comment-form-bottom">
+            <p id="form-error" class="error"></p>
+            <button type="submit" class="primary">등록</button>
+          </div>
+        </form>
+      </section>
+    </div>
   </main>
 
   <script src="app.js"></script>
+  <script src="chatbot.js" defer></script>
   <script>
+    renderSidebar("home");
     const postId = new URLSearchParams(location.search).get("id");
     const $ = (id) => document.getElementById(id);
 
@@ -44,8 +63,14 @@
       }
       try {
         const post = await api(`/api/posts/${postId}`);
+        const info = LAB_INFO[post.lab] || { color: "#888" };
+        document.title = post.title;
+        $("lab-badge").textContent = post.lab;
+        $("lab-badge").style.setProperty("--lab-color", info.color);
+        $("category").textContent = post.category;
         $("title").textContent = post.title;
-        $("meta").textContent = metaText(post);
+        $("meta").textContent = `${post.author || "익명"} · ${formatDate(post.created_at)}`;
+        $("tags").replaceChildren(...post.tags.map((tag) => makeElement("span", "#" + tag, "tag")));
         $("body").textContent = post.body;
         renderComments(post.comments);
         $("content").hidden = false;
@@ -57,16 +82,26 @@
     }
 
     function renderComments(comments) {
+      $("comment-count").textContent = comments.length;
       const list = $("comment-list");
       list.replaceChildren();
       for (const comment of comments) {
+        const info = LAB_INFO[comment.lab] || { color: "#888" };
         const item = document.createElement("li");
-        item.append(
-          makeElement("div", `${comment.author} · ${comment.lab} · ${formatDate(comment.created_at)}`, "meta"),
-          makeElement("div", comment.body, "body"),
+        const content = makeElement("div", "", "comment-content");
+        const head = makeElement("div", "", "comment-head");
+        const lab = makeElement("span", comment.lab, "comment-lab");
+        lab.style.color = info.color;
+        head.append(
+          makeElement("span", comment.author || "익명", "comment-author"),
+          lab,
+          makeElement("span", timeAgo(comment.created_at), "meta"),
         );
+        content.append(head, makeElement("div", comment.body, "body"));
+        item.append(compassIcon([info.color], 32), content);
         list.append(item);
       }
+      if (comments.length === 0) list.append(makeElement("li", "첫 댓글을 남겨 보세요.", "empty"));
     }
 
     $("comment-form").addEventListener("submit", async (event) => {

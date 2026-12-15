@@ -5,6 +5,7 @@ from datetime import datetime
 from flask import Flask, jsonify, request
 
 import rag
+from agent import run_agent
 from db import CATEGORIES, LABS, create_tables, get_connection
 from rag_index import index_post
 
@@ -119,6 +120,13 @@ def list_posts():
             return error(f"category: {', '.join(CATEGORIES)} 중 하나여야 합니다", 400)
         where += " AND p.category = ?"  # 값은 ?로 넘긴다
         params.append(category)
+    # lab도 선택 사항. 랩 카드를 누르면 그 랩 글만 보여준다
+    lab = request.args.get("lab")
+    if lab:
+        if lab not in LABS:
+            return error(f"lab: {', '.join(LABS)} 중 하나여야 합니다", 400)
+        where += " AND p.lab = ?"
+        params.append(lab)
 
     conn = get_connection()
     try:
@@ -272,11 +280,31 @@ def rag_ask():
         return error("AI 서버에 연결할 수 없습니다. Ollama 실행 여부를 확인하세요", 503)
 
 
-# ---------- 아직 구현하지 않는 API ----------
-
 @app.post("/api/agent/run")
-def not_implemented():
-    return error("Day 5에 구현 예정", 501)
+def agent_run():
+    data = read_json_object()
+    if data is None:
+        return error("요청 본문은 JSON 객체여야 합니다", 400)
+    mode = data.get("mode", "auto")
+    if mode not in ("auto", "check"):
+        return error("mode: auto, check 중 하나여야 합니다", 400)
+
+    # 문자열이 아닌 값은 빈 문자열로 본다
+    texts = {}
+    for field in ("request", "title", "body"):
+        value = data.get(field)
+        texts[field] = value.strip() if isinstance(value, str) else ""
+
+    if mode == "check" and not (texts["title"] and texts["body"]):
+        return error("title, body: 점검하려면 제목과 본문을 모두 입력해야 합니다", 400)
+    if mode == "auto" and not 2 <= len(texts["request"]) <= 500:
+        return error("request: 공백을 제외하고 2~500자여야 합니다", 400)
+
+    category = data.get("category")  # 안 보내거나 빈 값이면 Q&A 규칙
+    if category not in CATEGORIES:
+        category = None
+
+    return jsonify(run_agent(post_id=data.get("post_id"), mode=mode, category=category, **texts))
 
 
 # seed.py를 실행하지 않았어도 테이블은 있도록 시작할 때 만든다

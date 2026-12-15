@@ -7,24 +7,35 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <nav class="top"><a href="ask.html">AI 도우미</a></nav>
-  <a href="index.html">← 목록</a>
-  <h1>글쓰기</h1>
+  <main class="board-main write-main">
+    <a class="back-link" href="index.html">‹ 목록으로</a>
+    <h1 class="page-title">글쓰기</h1>
+    <p class="meta page-sub">모든 글은 익명으로 올라가요. 소속 랩은 꼭 골라 주세요.</p>
 
-  <form id="write-form">
-    <label>제목 <input id="title" type="text"></label>
-    <label>본문 <textarea id="body" rows="10"></textarea></label>
-    <label>랩 <select id="lab"></select></label>
-    <label>카테고리 <select id="category"></select></label>
-    <label>태그 (쉼표로 구분, 최대 5개) <input id="tags" type="text" placeholder="malloc, C언어"></label>
+    <form id="write-form" class="form-card">
+      <div class="form-row">
+        <label>랩 <select id="lab"></select></label>
+        <label>카테고리 <select id="category"></select></label>
+      </div>
+      <label>제목 <input id="title" type="text" placeholder="제목을 입력하세요"></label>
+      <label>본문 <textarea id="body" rows="12" placeholder="내용을 입력하세요"></textarea></label>
+      <label>태그 <span class="meta">(쉼표로 구분, 최대 5개)</span> <input id="tags" type="text" placeholder="malloc, C언어"></label>
 
-    <p id="message" class="error"></p>
-    <button type="submit">저장</button>
-    <button type="button" disabled>AI로 점검</button> <span class="meta">(준비 중)</span>
-  </form>
+      <p id="message" class="error"></p>
+      <div class="form-actions">
+        <span id="check-status" class="meta"></span>
+        <button type="button" id="check-button">✨ AI로 점검</button>
+        <button type="submit" class="primary">저장</button>
+      </div>
+    </form>
+
+    <section id="check-result" class="result-card" hidden></section>
+  </main>
 
   <script src="app.js"></script>
+  <script src="chatbot.js" defer></script>
   <script>
+    renderSidebar("write");
     const $ = (id) => document.getElementById(id);
 
     api("/api/options").then((options) => {
@@ -53,6 +64,81 @@
       } catch (error) {
         $("message").textContent = error.message; // 400 오류 메시지 표시
         button.disabled = false;
+      }
+    });
+
+    // ---------- AI로 점검 (Agent는 제안만 하고, 저장은 위의 저장 버튼으로 직접 한다) ----------
+
+    // 누르면 입력칸에 값을 채우는 버튼
+    function applyButton(label, inputId, value) {
+      const button = makeElement("button", label);
+      button.type = "button"; // 폼이 저장(submit)되지 않게
+      button.addEventListener("click", () => { $(inputId).value = value; });
+      return button;
+    }
+
+    function renderCheck(data) {
+      const panel = $("check-result");
+      const final = data.final;
+      panel.replaceChildren(makeElement("h2", "점검 결과"));
+      panel.hidden = false;
+
+      if (final.duplicate) {
+        // 검색이 실패했으면 "낮음"이라고 보여주면 안 된다
+        const searched = data.steps.some((s) => s.tool === "search_posts" && s.ok);
+        const skipped = final.duplicate === "not_applicable"; // 번개·중고거래
+        const level = searched || skipped ? final.duplicate : "unknown";
+        const badge = makeElement("p", "중복 가능성: ");
+        badge.append(makeElement("span", DUPLICATE_LABELS[level] || "확인 못 함", `badge ${level}`));
+        panel.append(badge, makeElement("p", final.reason, "body"));
+        panel.append(makeElement("h3", "관련 게시글"), relatedList(final.related_posts));
+
+        if (searched && final.suggestion === "comment") {
+          const text = makeElement("p", "");
+          text.append(
+            makeElement("strong", `${final.suggestion_target}번 글에 댓글로 질문하는 것을 추천해요 `),
+            postLink(final.suggestion_target, "글 보러 가기"),
+          );
+          panel.append(text);
+        } else if (searched || skipped) {
+          panel.append(makeElement("p", "새 글로 올려도 좋아요"));
+        }
+
+        const title = makeElement("p", `개선된 제목: ${final.improved_title} `);
+        title.append(applyButton("제목에 적용", "title", final.improved_title));
+        panel.append(title);
+
+        if (final.suggested_tags.length > 0) {
+          const tags = makeElement("p", `추천 태그: ${final.suggested_tags.join(", ")} `);
+          tags.append(applyButton("태그에 적용", "tags", final.suggested_tags.join(", ")));
+          panel.append(tags);
+        }
+      }
+
+      const trace = document.createElement("div");
+      renderTrace(trace, data);
+      panel.append(trace);
+    }
+
+    $("check-button").addEventListener("click", async () => {
+      const title = $("title").value.trim();
+      const body = $("body").value.trim();
+      $("message").textContent = "";
+      if (!title || !body) {
+        $("message").textContent = "제목과 본문을 먼저 입력하세요";
+        return;
+      }
+      $("check-button").disabled = true;
+      $("check-status").textContent = "점검 중...";
+      $("check-result").hidden = true;
+      try {
+        const category = $("category").value; // 안 골랐으면 ""
+        renderCheck(await postJson("/api/agent/run", { mode: "check", title, body, category }));
+      } catch (error) {
+        $("message").textContent = error.message;
+      } finally {
+        $("check-button").disabled = false;
+        $("check-status").textContent = "";
       }
     });
   </script>
