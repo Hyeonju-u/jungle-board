@@ -1,2 +1,5 @@
 Flask
 numpy
+rank_bm25
+mcp[cli]
+# kiwipiepy   # 선택: 평가의 hybrid_kiwi 설정에서만 사용

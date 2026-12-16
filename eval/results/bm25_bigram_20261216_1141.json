@@ -1,0 +1,546 @@
+{
+  "config": "bm25_bigram",
+  "search": "bm25",
+  "tokenizer": "char_bigram",
+  "rule": "bm25_only",
+  "settings": {
+    "top_k": 3,
+    "min_score": 0.5,
+    "bm25_match_min": 0.5,
+    "rrf_k": 60,
+    "eval_max_post_id": 30
+  },
+  "metrics": {
+    "hit@3": 0.688,
+    "MRR": 0.688,
+    "refusal_acc": 1.0,
+    "false_refusal": 5,
+    "rank_hit@3": 0.875,
+    "latency_ms": 0.15,
+    "hit@3_normal": 0.714,
+    "hit@3_short_keyword": 1.0,
+    "hit@3_paraphrase": 0.0
+  },
+  "details": [
+    {
+      "id": "q01",
+      "type": "normal",
+      "question": "문맥 교환 비용에는 어떤 것들이 들어가?",
+      "should_answer": true,
+      "expected_post_ids": [
+        1,
+        8,
+        17
+      ],
+      "accepted": false,
+      "first_correct_rank": 1,
+      "correct": false,
+      "latency_ms": 0.2,
+      "results": [
+        {
+          "post_id": 1,
+          "bm25": 15.8712,
+          "match_ratio": 0.3333
+        },
+        {
+          "post_id": 8,
+          "bm25": 8.6641,
+          "match_ratio": 0.2667
+        },
+        {
+          "post_id": 17,
+          "bm25": 8.0855,
+          "match_ratio": 0.2667
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "type": "normal",
+      "question": "implicit free list에서 explicit으로 바꾸면 뭐가 빨라져?",
+      "should_answer": true,
+      "expected_post_ids": [
+        4
+      ],
+      "accepted": true,
+      "first_correct_rank": 1,
+      "correct": true,
+      "latency_ms": 0.4,
+      "results": [
+        {
+          "post_id": 4,
+          "bm25": 87.6878,
+          "match_ratio": 0.7241
+        },
+        {
+          "post_id": 13,
+          "bm25": 56.1076,
+          "match_ratio": 0.5517
+        },
+        {
+          "post_id": 29,
+          "bm25": 18.8767,
+          "match_ratio": 0.1379
+        }
+      ]
+    },
+    {
+      "id": "q03",
+      "type": "normal",
+      "question": "priority-donate-chain 테스트만 실패하는데 중첩 기부는 어떻게 처리해?",
+      "should_answer": true,
+      "expected_post_ids": [
+        22
+      ],
+      "accepted": true,
+      "first_correct_rank": 1,
+      "correct": true,
+      "latency_ms": 0.4,
+      "results": [
+        {
+          "post_id": 22,
+          "bm25": 94.7646,
+          "match_ratio": 0.7027
+        },
+        {
+          "post_id": 13,
+          "bm25": 10.5118,
+          "match_ratio": 0.1351
+        },
+        {
+          "post_id": 29,
+          "bm25": 8.7363,
+          "match_ratio": 0.1081
+        }
+      ]
+    },
+    {
+      "id": "q04",
+      "type": "normal",
+      "question": "REFERENCES를 썼는데 없는 글 번호로도 댓글이 들어가",
+      "should_answer": true,
+      "expected_post_ids": [
+        29
+      ],
+      "accepted": true,
+      "first_correct_rank": 1,
+      "correct": true,
+      "latency_ms": 0.3,
+      "results": [
+        {
+          "post_id": 29,
+          "bm25": 69.209,
+          "match_ratio": 0.88
+        },
+        {
+          "post_id": 13,
+          "bm25": 8.4778,
+          "match_ratio": 0.12
+        },
+        {
+          "post_id": 1,
+          "bm25": 6.3649,
+          "match_ratio": 0.16
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "type": "normal",
+      "question": "게임 서버를 만들려면 UDP도 따로 공부해야 해?",
+      "should_answer": true,
+      "expected_post_ids": [
+        24
+      ],
+      "accepted": true,
+      "first_correct_rank": 1,
+      "correct": true,
+      "latency_ms": 0.2,
+      "results": [
+        {
+          "post_id": 24,
+          "bm25": 51.0131,
+          "match_ratio": 0.9474
+        },
+        {
+          "post_id": 29,
+          "bm25": 5.9669,
+          "match_ratio": 0.1579
+        },
+        {
+          "post_id": 25,
+          "bm25": 4.865,
+          "match_ratio": 0.1579
+        }
+      ]
+    },
+    {
+      "id": "q06",
+      "type": "normal",
+      "question": "아트 인력이 부족할 때 쓸 만한 AI 도구가 있어?",
+      "should_answer": true,
+      "expected_post_ids": [
+        7
+      ],
+      "accepted": true,
+      "first_correct_rank": 1,
+      "correct": true,
+      "latency_ms": 0.2,
+      "results": [
+        {
+          "post_id": 7,
+          "bm25": 38.6765,
+          "match_ratio": 0.7778
+        },
+        {
+          "post_id": 30,
+          "bm25": 3.6303,
+          "match_ratio": 0.1111
+        },
+        {
+          "post_id": 6,
+          "bm25": 3.3656,
+          "match_ratio": 0.1111
+        }
+      ]
+    },
+    {
+      "id": "q07",
+      "type": "normal",
+      "question": "게임잼 작품들을 해본 사람들 소감이 어땠어?",
+      "should_answer": true,
+      "expected_post_ids": [
+        5,
+        21
+      ],
+      "accepted": false,
+      "first_correct_rank": 1,
+      "correct": false,
+      "latency_ms": 0.2,
+      "results": [
+        {
+          "post_id": 21,
+          "bm25": 9.9217,
+          "match_ratio": 0.2353
+        },
+        {
+          "post_id": 5,
+          "bm25": 9.7684,
+          "match_ratio": 0.2353
+        },
+        {
+          "post_id": 28,
+          "bm25": 4.5612,
+          "match_ratio": 0.1176
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "type": "short_keyword",
+      "question": "키보드",
+      "should_answer": true,
+      "expected_post_ids": [
+        9
+      ],
+      "accepted": true,
+      "first_correct_rank": 1,
+      "correct": true,
+      "latency_ms": 0.0,
+      "results": [
+        {
+          "post_id": 9,
+          "bm25": 9.6331,
+          "match_ratio": 1.0
+        },
+        {
+          "post_id": 6,
+          "bm25": 4.218,
+          "match_ratio": 0.5
+        }
+      ]
+    },
+    {
+      "id": "q09",
+      "type": "short_keyword",
+      "question": "모니터",
+      "should_answer": true,
+      "expected_post_ids": [
+        3
+      ],
+      "accepted": true,
+      "first_correct_rank": 1,
+      "correct": true,
+      "latency_ms": 0.0,
+      "results": [
+        {
+          "post_id": 3,
+          "bm25": 10.7478,
+          "match_ratio": 1.0
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "type": "short_keyword",
+      "question": "CSAPP",
+      "should_answer": true,
+      "expected_post_ids": [
+        14
+      ],
+      "accepted": true,
+      "first_correct_rank": 1,
+      "correct": true,
+      "latency_ms": 0.1,
+      "results": [
+        {
+          "post_id": 14,
+          "bm25": 22.2005,
+          "match_ratio": 1.0
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "type": "short_keyword",
+      "question": "국밥",
+      "should_answer": true,
+      "expected_post_ids": [
+        20
+      ],
+      "accepted": true,
+      "first_correct_rank": 1,
+      "correct": true,
+      "latency_ms": 0.0,
+      "results": [
+        {
+          "post_id": 20,
+          "bm25": 5.2329,
+          "match_ratio": 1.0
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "type": "short_keyword",
+      "question": "치킨 야식",
+      "should_answer": true,
+      "expected_post_ids": [
+        12
+      ],
+      "accepted": true,
+      "first_correct_rank": 1,
+      "correct": true,
+      "latency_ms": 0.0,
+      "results": [
+        {
+          "post_id": 12,
+          "bm25": 9.9872,
+          "match_ratio": 0.6667
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "type": "short_keyword",
+      "question": "거치대 나눔",
+      "should_answer": true,
+      "expected_post_ids": [
+        23
+      ],
+      "accepted": true,
+      "first_correct_rank": 1,
+      "correct": true,
+      "latency_ms": 0.1,
+      "results": [
+        {
+          "post_id": 23,
+          "bm25": 16.8893,
+          "match_ratio": 1.0
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "type": "paraphrase",
+      "question": "저녁에 조깅 같이 할 사람 있어?",
+      "should_answer": true,
+      "expected_post_ids": [
+        2
+      ],
+      "accepted": false,
+      "first_correct_rank": null,
+      "correct": false,
+      "latency_ms": 0.1,
+      "results": [
+        {
+          "post_id": 6,
+          "bm25": 5.2287,
+          "match_ratio": 0.1818
+        },
+        {
+          "post_id": 28,
+          "bm25": 3.694,
+          "match_ratio": 0.0909
+        },
+        {
+          "post_id": 3,
+          "bm25": 3.4519,
+          "match_ratio": 0.0909
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "type": "paraphrase",
+      "question": "잠깐 누워서 쉴 만한 가구 내놓은 사람?",
+      "should_answer": true,
+      "expected_post_ids": [
+        26
+      ],
+      "accepted": false,
+      "first_correct_rank": 1,
+      "correct": false,
+      "latency_ms": 0.2,
+      "results": [
+        {
+          "post_id": 26,
+          "bm25": 7.5288,
+          "match_ratio": 0.1429
+        },
+        {
+          "post_id": 28,
+          "bm25": 3.694,
+          "match_ratio": 0.0714
+        },
+        {
+          "post_id": 23,
+          "bm25": 3.2663,
+          "match_ratio": 0.0714
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "type": "paraphrase",
+      "question": "프로그램이 갑자기 죽을 때 원인은 어떻게 찾아?",
+      "should_answer": true,
+      "expected_post_ids": [
+        27
+      ],
+      "accepted": false,
+      "first_correct_rank": null,
+      "correct": false,
+      "latency_ms": 0.2,
+      "results": [
+        {
+          "post_id": 11,
+          "bm25": 10.3556,
+          "match_ratio": 0.1667
+        },
+        {
+          "post_id": 17,
+          "bm25": 4.6744,
+          "match_ratio": 0.0556
+        }
+      ]
+    },
+    {
+      "id": "q17",
+      "type": "no_answer",
+      "question": "주말에 자전거 같이 탈 사람?",
+      "should_answer": false,
+      "expected_post_ids": [],
+      "accepted": false,
+      "first_correct_rank": null,
+      "correct": true,
+      "latency_ms": 0.1,
+      "results": [
+        {
+          "post_id": 28,
+          "bm25": 3.694,
+          "match_ratio": 0.1
+        },
+        {
+          "post_id": 3,
+          "bm25": 3.4519,
+          "match_ratio": 0.1
+        }
+      ]
+    },
+    {
+      "id": "q18",
+      "type": "no_answer",
+      "question": "등산 같이 갈 사람 있어?",
+      "should_answer": false,
+      "expected_post_ids": [],
+      "accepted": false,
+      "first_correct_rank": null,
+      "correct": true,
+      "latency_ms": 0.1,
+      "results": [
+        {
+          "post_id": 28,
+          "bm25": 7.388,
+          "match_ratio": 0.25
+        },
+        {
+          "post_id": 3,
+          "bm25": 3.4519,
+          "match_ratio": 0.125
+        },
+        {
+          "post_id": 6,
+          "bm25": 2.6144,
+          "match_ratio": 0.125
+        }
+      ]
+    },
+    {
+      "id": "q19",
+      "type": "no_answer",
+      "question": "리액트 상태 관리 어떻게 해?",
+      "should_answer": false,
+      "expected_post_ids": [],
+      "accepted": false,
+      "first_correct_rank": null,
+      "correct": true,
+      "latency_ms": 0.1,
+      "results": [
+        {
+          "post_id": 11,
+          "bm25": 13.8075,
+          "match_ratio": 0.4
+        },
+        {
+          "post_id": 14,
+          "bm25": 3.6768,
+          "match_ratio": 0.1
+        }
+      ]
+    },
+    {
+      "id": "q20",
+      "type": "no_answer",
+      "question": "기숙사 세탁기 고장 난 거 아는 사람?",
+      "should_answer": false,
+      "expected_post_ids": [],
+      "accepted": false,
+      "first_correct_rank": null,
+      "correct": true,
+      "latency_ms": 0.1,
+      "results": [
+        {
+          "post_id": 2,
+          "bm25": 6.4791,
+          "match_ratio": 0.1538
+        },
+        {
+          "post_id": 28,
+          "bm25": 3.694,
+          "match_ratio": 0.0769
+        }
+      ]
+    }
+  ]
+}

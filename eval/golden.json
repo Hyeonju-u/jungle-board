@@ -1,0 +1,25 @@
+[
+  {"id": "q01", "question": "문맥 교환 비용에는 어떤 것들이 들어가?", "expected_post_ids": [1, 8, 17], "should_answer": true, "type": "normal", "note": "중복 주제 그룹. 1 댓글 '직접 비용·간접 비용', 8 댓글 '커널 모드 비용+캐시 미스', 17 본문 '둘 다 레지스터를 저장하는 건 같은데'·'주소 공간 공유랑 관련이 있나요', 댓글 '페이지 테이블·TLB'"},
+  {"id": "q02", "question": "implicit free list에서 explicit으로 바꾸면 뭐가 빨라져?", "expected_post_ids": [4], "should_answer": true, "type": "normal", "note": "4 본문 'explicit free list로 바꾸면 정확히 어떤 부분이 빨라지는 건가요'. 고유 용어 포함(BM25에 유리)"},
+  {"id": "q03", "question": "priority-donate-chain 테스트만 실패하는데 중첩 기부는 어떻게 처리해?", "expected_post_ids": [22], "should_answer": true, "type": "normal", "note": "22 본문 'priority-donate-chain만 통과를 못 합니다'. 고유 용어 포함(BM25에 유리)"},
+  {"id": "q04", "question": "REFERENCES를 썼는데 없는 글 번호로도 댓글이 들어가", "expected_post_ids": [29], "should_answer": true, "type": "normal", "note": "29 본문 '없는 글 번호로도 댓글이 들어갑니다'. 고유 용어 포함(BM25에 유리)"},
+  {"id": "q05", "question": "게임 서버를 만들려면 UDP도 따로 공부해야 해?", "expected_post_ids": [24], "should_answer": true, "type": "normal", "note": "24 본문 'TCP 말고 UDP도 따로 공부해야 할까요'"},
+  {"id": "q06", "question": "아트 인력이 부족할 때 쓸 만한 AI 도구가 있어?", "expected_post_ids": [7], "should_answer": true, "type": "normal", "note": "7 본문 '아트 인력이 부족합니다 ... AI 도구'"},
+  {"id": "q07", "question": "게임잼 작품들을 해본 사람들 소감이 어땠어?", "expected_post_ids": [5, 21], "should_answer": true, "type": "normal", "note": "5 '첫 게임잼 후기', 21 '게임잼 2회차 작품 소감'"},
+
+  {"id": "q08", "question": "키보드", "expected_post_ids": [9], "should_answer": true, "type": "short_keyword", "note": "9 제목 '기계식 키보드 저렴하게 넘겨요'"},
+  {"id": "q09", "question": "모니터", "expected_post_ids": [3], "should_answer": true, "type": "short_keyword", "note": "3 제목 '27인치 모니터 팝니다'"},
+  {"id": "q10", "question": "CSAPP", "expected_post_ids": [14], "should_answer": true, "type": "short_keyword", "note": "14 제목 '전공책 CSAPP 팝니다'"},
+  {"id": "q11", "question": "국밥", "expected_post_ids": [20], "should_answer": true, "type": "short_keyword", "note": "20 제목 '점심에 국밥 드실 분'"},
+  {"id": "q12", "question": "치킨 야식", "expected_post_ids": [12], "should_answer": true, "type": "short_keyword", "note": "12 제목 '야식으로 치킨 시킬 분'"},
+  {"id": "q13", "question": "거치대 나눔", "expected_post_ids": [23], "should_answer": true, "type": "short_keyword", "note": "23 제목 '노트북 거치대 나눔합니다'"},
+
+  {"id": "q14", "question": "저녁에 조깅 같이 할 사람 있어?", "expected_post_ids": [2], "should_answer": true, "type": "paraphrase", "note": "2 '호수 한 바퀴 뛰실 분'. 글에 '조깅'이라는 말은 없음"},
+  {"id": "q15", "question": "잠깐 누워서 쉴 만한 가구 내놓은 사람?", "expected_post_ids": [26], "should_answer": true, "type": "paraphrase", "note": "26 '접이식 간이침대', '잠깐 눈 붙일 때 쓰던'"},
+  {"id": "q16", "question": "프로그램이 갑자기 죽을 때 원인은 어떻게 찾아?", "expected_post_ids": [27], "should_answer": true, "type": "paraphrase", "note": "27 'segfault가 뜨면 ... gdb부터 켭니다', 댓글 'backtrace'"},
+
+  {"id": "q17", "question": "주말에 자전거 같이 탈 사람?", "expected_post_ids": [], "should_answer": false, "type": "no_answer", "note": "자전거 글 없음. 번개 모집 형식의 질문이라 번개 글과 헷갈리기 쉬움"},
+  {"id": "q18", "question": "등산 같이 갈 사람 있어?", "expected_post_ids": [], "should_answer": false, "type": "no_answer", "note": "2번(조깅 번개)과 의미가 가까움. 헷갈리기 쉬운 오답(hard negative), 거절해야 함"},
+  {"id": "q19", "question": "리액트 상태 관리 어떻게 해?", "expected_post_ids": [], "should_answer": false, "type": "no_answer", "note": "리액트 글 없음"},
+  {"id": "q20", "question": "기숙사 세탁기 고장 난 거 아는 사람?", "expected_post_ids": [], "should_answer": false, "type": "no_answer", "note": "세탁기 글 없음. 2 본문에 '기숙사'만 나옴"}
+]
