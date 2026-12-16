@@ -1,0 +1,1683 @@
+{
+  "config": "vector_rerank",
+  "search": "rerank",
+  "tokenizer": null,
+  "rule": null,
+  "settings": {
+    "top_k": 3,
+    "min_score": 0.5,
+    "bm25_match_min": 0.5,
+    "rrf_k": 60,
+    "eval_max_post_id": 30
+  },
+  "metrics": {
+    "hit@3": 1.0,
+    "MRR": 1.0,
+    "refusal_acc": null,
+    "false_refusal": null,
+    "rank_hit@3": 1.0,
+    "latency_ms": 482.755,
+    "hit@3_normal": 1.0,
+    "hit@3_short_keyword": 1.0,
+    "hit@3_paraphrase": 1.0
+  },
+  "model_load_s": 4.3,
+  "candidates_k": 10,
+  "details": [
+    {
+      "id": "q01",
+      "type": "normal",
+      "question": "문맥 교환 비용에는 어떤 것들이 들어가?",
+      "should_answer": true,
+      "expected_post_ids": [
+        1,
+        8,
+        17
+      ],
+      "accepted": true,
+      "first_correct_rank": 1,
+      "correct": true,
+      "latency_ms": 612.9,
+      "results": [
+        {
+          "post_id": 1,
+          "score": 0.6572,
+          "rerank_score": 0.968
+        },
+        {
+          "post_id": 17,
+          "score": 0.4412,
+          "rerank_score": 0.003
+        },
+        {
+          "post_id": 8,
+          "score": 0.4266,
+          "rerank_score": 0.0023
+        }
+      ],
+      "rerank_ms": 567.7,
+      "candidates": [
+        {
+          "post_id": 1,
+          "score": 0.6572,
+          "rerank_score": 0.967964
+        },
+        {
+          "post_id": 17,
+          "score": 0.4412,
+          "rerank_score": 0.003035
+        },
+        {
+          "post_id": 8,
+          "score": 0.4266,
+          "rerank_score": 0.002299
+        },
+        {
+          "post_id": 4,
+          "score": 0.3524,
+          "rerank_score": 1.7e-05
+        },
+        {
+          "post_id": 9,
+          "score": 0.4289,
+          "rerank_score": 1.7e-05
+        },
+        {
+          "post_id": 13,
+          "score": 0.3602,
+          "rerank_score": 1.6e-05
+        },
+        {
+          "post_id": 23,
+          "score": 0.3979,
+          "rerank_score": 1.6e-05
+        },
+        {
+          "post_id": 26,
+          "score": 0.3757,
+          "rerank_score": 1.6e-05
+        },
+        {
+          "post_id": 3,
+          "score": 0.3629,
+          "rerank_score": 1.6e-05
+        },
+        {
+          "post_id": 14,
+          "score": 0.4435,
+          "rerank_score": 1.6e-05
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "type": "normal",
+      "question": "implicit free list에서 explicit으로 바꾸면 뭐가 빨라져?",
+      "should_answer": true,
+      "expected_post_ids": [
+        4
+      ],
+      "accepted": true,
+      "first_correct_rank": 1,
+      "correct": true,
+      "latency_ms": 556.7,
+      "results": [
+        {
+          "post_id": 4,
+          "score": 0.7872,
+          "rerank_score": 0.9992
+        },
+        {
+          "post_id": 13,
+          "score": 0.5603,
+          "rerank_score": 0.2946
+        },
+        {
+          "post_id": 17,
+          "score": 0.49,
+          "rerank_score": 0.0001
+        }
+      ],
+      "rerank_ms": 525.5,
+      "candidates": [
+        {
+          "post_id": 4,
+          "score": 0.7872,
+          "rerank_score": 0.999224
+        },
+        {
+          "post_id": 13,
+          "score": 0.5603,
+          "rerank_score": 0.294601
+        },
+        {
+          "post_id": 17,
+          "score": 0.49,
+          "rerank_score": 0.000122
+        },
+        {
+          "post_id": 8,
+          "score": 0.418,
+          "rerank_score": 5.2e-05
+        },
+        {
+          "post_id": 27,
+          "score": 0.3953,
+          "rerank_score": 3.8e-05
+        },
+        {
+          "post_id": 10,
+          "score": 0.3672,
+          "rerank_score": 2.6e-05
+        },
+        {
+          "post_id": 1,
+          "score": 0.4201,
+          "rerank_score": 2.2e-05
+        },
+        {
+          "post_id": 19,
+          "score": 0.3883,
+          "rerank_score": 1.8e-05
+        },
+        {
+          "post_id": 15,
+          "score": 0.4029,
+          "rerank_score": 1.8e-05
+        },
+        {
+          "post_id": 21,
+          "score": 0.3958,
+          "rerank_score": 1.8e-05
+        }
+      ]
+    },
+    {
+      "id": "q03",
+      "type": "normal",
+      "question": "priority-donate-chain 테스트만 실패하는데 중첩 기부는 어떻게 처리해?",
+      "should_answer": true,
+      "expected_post_ids": [
+        22
+      ],
+      "accepted": true,
+      "first_correct_rank": 1,
+      "correct": true,
+      "latency_ms": 582.3,
+      "results": [
+        {
+          "post_id": 22,
+          "score": 0.7417,
+          "rerank_score": 0.9494
+        },
+        {
+          "post_id": 27,
+          "score": 0.3898,
+          "rerank_score": 0.0
+        },
+        {
+          "post_id": 10,
+          "score": 0.3668,
+          "rerank_score": 0.0
+        }
+      ],
+      "rerank_ms": 544.7,
+      "candidates": [
+        {
+          "post_id": 22,
+          "score": 0.7417,
+          "rerank_score": 0.949382
+        },
+        {
+          "post_id": 27,
+          "score": 0.3898,
+          "rerank_score": 3.2e-05
+        },
+        {
+          "post_id": 10,
+          "score": 0.3668,
+          "rerank_score": 2.4e-05
+        },
+        {
+          "post_id": 4,
+          "score": 0.3728,
+          "rerank_score": 2.1e-05
+        },
+        {
+          "post_id": 1,
+          "score": 0.3615,
+          "rerank_score": 1.8e-05
+        },
+        {
+          "post_id": 29,
+          "score": 0.3694,
+          "rerank_score": 1.8e-05
+        },
+        {
+          "post_id": 13,
+          "score": 0.4134,
+          "rerank_score": 1.8e-05
+        },
+        {
+          "post_id": 24,
+          "score": 0.3409,
+          "rerank_score": 1.7e-05
+        },
+        {
+          "post_id": 17,
+          "score": 0.3489,
+          "rerank_score": 1.7e-05
+        },
+        {
+          "post_id": 23,
+          "score": 0.3414,
+          "rerank_score": 1.6e-05
+        }
+      ]
+    },
+    {
+      "id": "q04",
+      "type": "normal",
+      "question": "REFERENCES를 썼는데 없는 글 번호로도 댓글이 들어가",
+      "should_answer": true,
+      "expected_post_ids": [
+        29
+      ],
+      "accepted": true,
+      "first_correct_rank": 1,
+      "correct": true,
+      "latency_ms": 586.9,
+      "results": [
+        {
+          "post_id": 29,
+          "score": 0.6969,
+          "rerank_score": 0.9725
+        },
+        {
+          "post_id": 2,
+          "score": 0.3877,
+          "rerank_score": 0.0005
+        },
+        {
+          "post_id": 27,
+          "score": 0.4152,
+          "rerank_score": 0.0001
+        }
+      ],
+      "rerank_ms": 547.1,
+      "candidates": [
+        {
+          "post_id": 29,
+          "score": 0.6969,
+          "rerank_score": 0.972479
+        },
+        {
+          "post_id": 2,
+          "score": 0.3877,
+          "rerank_score": 0.000531
+        },
+        {
+          "post_id": 27,
+          "score": 0.4152,
+          "rerank_score": 0.000136
+        },
+        {
+          "post_id": 5,
+          "score": 0.3714,
+          "rerank_score": 7.4e-05
+        },
+        {
+          "post_id": 15,
+          "score": 0.3866,
+          "rerank_score": 4.7e-05
+        },
+        {
+          "post_id": 17,
+          "score": 0.4128,
+          "rerank_score": 3.9e-05
+        },
+        {
+          "post_id": 13,
+          "score": 0.378,
+          "rerank_score": 3.2e-05
+        },
+        {
+          "post_id": 19,
+          "score": 0.378,
+          "rerank_score": 2.8e-05
+        },
+        {
+          "post_id": 30,
+          "score": 0.4044,
+          "rerank_score": 2.7e-05
+        },
+        {
+          "post_id": 1,
+          "score": 0.4122,
+          "rerank_score": 2.4e-05
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "type": "normal",
+      "question": "게임 서버를 만들려면 UDP도 따로 공부해야 해?",
+      "should_answer": true,
+      "expected_post_ids": [
+        24
+      ],
+      "accepted": true,
+      "first_correct_rank": 1,
+      "correct": true,
+      "latency_ms": 581.8,
+      "results": [
+        {
+          "post_id": 24,
+          "score": 0.7779,
+          "rerank_score": 0.9986
+        },
+        {
+          "post_id": 18,
+          "score": 0.5035,
+          "rerank_score": 0.0
+        },
+        {
+          "post_id": 27,
+          "score": 0.4783,
+          "rerank_score": 0.0
+        }
+      ],
+      "rerank_ms": 542.2,
+      "candidates": [
+        {
+          "post_id": 24,
+          "score": 0.7779,
+          "rerank_score": 0.998621
+        },
+        {
+          "post_id": 18,
+          "score": 0.5035,
+          "rerank_score": 3e-05
+        },
+        {
+          "post_id": 27,
+          "score": 0.4783,
+          "rerank_score": 1.9e-05
+        },
+        {
+          "post_id": 1,
+          "score": 0.4353,
+          "rerank_score": 1.8e-05
+        },
+        {
+          "post_id": 25,
+          "score": 0.4742,
+          "rerank_score": 1.8e-05
+        },
+        {
+          "post_id": 7,
+          "score": 0.446,
+          "rerank_score": 1.7e-05
+        },
+        {
+          "post_id": 17,
+          "score": 0.476,
+          "rerank_score": 1.7e-05
+        },
+        {
+          "post_id": 13,
+          "score": 0.4498,
+          "rerank_score": 1.7e-05
+        },
+        {
+          "post_id": 6,
+          "score": 0.4254,
+          "rerank_score": 1.7e-05
+        },
+        {
+          "post_id": 22,
+          "score": 0.4397,
+          "rerank_score": 1.6e-05
+        }
+      ]
+    },
+    {
+      "id": "q06",
+      "type": "normal",
+      "question": "아트 인력이 부족할 때 쓸 만한 AI 도구가 있어?",
+      "should_answer": true,
+      "expected_post_ids": [
+        7
+      ],
+      "accepted": true,
+      "first_correct_rank": 1,
+      "correct": true,
+      "latency_ms": 438.1,
+      "results": [
+        {
+          "post_id": 7,
+          "score": 0.5925,
+          "rerank_score": 0.9969
+        },
+        {
+          "post_id": 18,
+          "score": 0.4521,
+          "rerank_score": 0.0002
+        },
+        {
+          "post_id": 30,
+          "score": 0.4137,
+          "rerank_score": 0.0
+        }
+      ],
+      "rerank_ms": 396.4,
+      "candidates": [
+        {
+          "post_id": 7,
+          "score": 0.5925,
+          "rerank_score": 0.996891
+        },
+        {
+          "post_id": 18,
+          "score": 0.4521,
+          "rerank_score": 0.000214
+        },
+        {
+          "post_id": 30,
+          "score": 0.4137,
+          "rerank_score": 3.2e-05
+        },
+        {
+          "post_id": 16,
+          "score": 0.4614,
+          "rerank_score": 3.1e-05
+        },
+        {
+          "post_id": 5,
+          "score": 0.3804,
+          "rerank_score": 3.1e-05
+        },
+        {
+          "post_id": 6,
+          "score": 0.4041,
+          "rerank_score": 3.1e-05
+        },
+        {
+          "post_id": 25,
+          "score": 0.3828,
+          "rerank_score": 2.8e-05
+        },
+        {
+          "post_id": 19,
+          "score": 0.3823,
+          "rerank_score": 2.8e-05
+        },
+        {
+          "post_id": 23,
+          "score": 0.4106,
+          "rerank_score": 1.9e-05
+        },
+        {
+          "post_id": 28,
+          "score": 0.3904,
+          "rerank_score": 1.8e-05
+        }
+      ]
+    },
+    {
+      "id": "q07",
+      "type": "normal",
+      "question": "게임잼 작품들을 해본 사람들 소감이 어땠어?",
+      "should_answer": true,
+      "expected_post_ids": [
+        5,
+        21
+      ],
+      "accepted": true,
+      "first_correct_rank": 1,
+      "correct": true,
+      "latency_ms": 474.0,
+      "results": [
+        {
+          "post_id": 21,
+          "score": 0.5796,
+          "rerank_score": 0.7723
+        },
+        {
+          "post_id": 5,
+          "score": 0.6742,
+          "rerank_score": 0.6177
+        },
+        {
+          "post_id": 15,
+          "score": 0.5165,
+          "rerank_score": 0.0049
+        }
+      ],
+      "rerank_ms": 436.0,
+      "candidates": [
+        {
+          "post_id": 21,
+          "score": 0.5796,
+          "rerank_score": 0.772257
+        },
+        {
+          "post_id": 5,
+          "score": 0.6742,
+          "rerank_score": 0.617671
+        },
+        {
+          "post_id": 15,
+          "score": 0.5165,
+          "rerank_score": 0.004911
+        },
+        {
+          "post_id": 10,
+          "score": 0.4267,
+          "rerank_score": 4.1e-05
+        },
+        {
+          "post_id": 11,
+          "score": 0.3727,
+          "rerank_score": 2.4e-05
+        },
+        {
+          "post_id": 18,
+          "score": 0.3732,
+          "rerank_score": 2.2e-05
+        },
+        {
+          "post_id": 7,
+          "score": 0.3846,
+          "rerank_score": 1.7e-05
+        },
+        {
+          "post_id": 27,
+          "score": 0.3945,
+          "rerank_score": 1.7e-05
+        },
+        {
+          "post_id": 12,
+          "score": 0.3679,
+          "rerank_score": 1.7e-05
+        },
+        {
+          "post_id": 24,
+          "score": 0.405,
+          "rerank_score": 1.7e-05
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "type": "short_keyword",
+      "question": "키보드",
+      "should_answer": true,
+      "expected_post_ids": [
+        9
+      ],
+      "accepted": true,
+      "first_correct_rank": 1,
+      "correct": true,
+      "latency_ms": 616.5,
+      "results": [
+        {
+          "post_id": 9,
+          "score": 0.6026,
+          "rerank_score": 0.7214
+        },
+        {
+          "post_id": 1,
+          "score": 0.4105,
+          "rerank_score": 0.0163
+        },
+        {
+          "post_id": 15,
+          "score": 0.4453,
+          "rerank_score": 0.0055
+        }
+      ],
+      "rerank_ms": 580.0,
+      "candidates": [
+        {
+          "post_id": 9,
+          "score": 0.6026,
+          "rerank_score": 0.721444
+        },
+        {
+          "post_id": 1,
+          "score": 0.4105,
+          "rerank_score": 0.016333
+        },
+        {
+          "post_id": 15,
+          "score": 0.4453,
+          "rerank_score": 0.005523
+        },
+        {
+          "post_id": 23,
+          "score": 0.4292,
+          "rerank_score": 0.003338
+        },
+        {
+          "post_id": 14,
+          "score": 0.426,
+          "rerank_score": 0.001078
+        },
+        {
+          "post_id": 6,
+          "score": 0.4742,
+          "rerank_score": 0.000505
+        },
+        {
+          "post_id": 7,
+          "score": 0.4307,
+          "rerank_score": 0.000276
+        },
+        {
+          "post_id": 19,
+          "score": 0.4158,
+          "rerank_score": 0.000192
+        },
+        {
+          "post_id": 29,
+          "score": 0.4372,
+          "rerank_score": 9.3e-05
+        },
+        {
+          "post_id": 27,
+          "score": 0.4187,
+          "rerank_score": 5.8e-05
+        }
+      ]
+    },
+    {
+      "id": "q09",
+      "type": "short_keyword",
+      "question": "모니터",
+      "should_answer": true,
+      "expected_post_ids": [
+        3
+      ],
+      "accepted": true,
+      "first_correct_rank": 1,
+      "correct": true,
+      "latency_ms": 364.5,
+      "results": [
+        {
+          "post_id": 3,
+          "score": 0.5903,
+          "rerank_score": 0.9198
+        },
+        {
+          "post_id": 15,
+          "score": 0.4262,
+          "rerank_score": 0.0069
+        },
+        {
+          "post_id": 13,
+          "score": 0.3722,
+          "rerank_score": 0.0015
+        }
+      ],
+      "rerank_ms": 337.2,
+      "candidates": [
+        {
+          "post_id": 3,
+          "score": 0.5903,
+          "rerank_score": 0.919826
+        },
+        {
+          "post_id": 15,
+          "score": 0.4262,
+          "rerank_score": 0.006904
+        },
+        {
+          "post_id": 13,
+          "score": 0.3722,
+          "rerank_score": 0.001502
+        },
+        {
+          "post_id": 23,
+          "score": 0.4464,
+          "rerank_score": 0.001384
+        },
+        {
+          "post_id": 14,
+          "score": 0.375,
+          "rerank_score": 0.000622
+        },
+        {
+          "post_id": 21,
+          "score": 0.3973,
+          "rerank_score": 0.000423
+        },
+        {
+          "post_id": 18,
+          "score": 0.4573,
+          "rerank_score": 0.000179
+        },
+        {
+          "post_id": 9,
+          "score": 0.3819,
+          "rerank_score": 8.5e-05
+        },
+        {
+          "post_id": 30,
+          "score": 0.4088,
+          "rerank_score": 4.9e-05
+        },
+        {
+          "post_id": 24,
+          "score": 0.4027,
+          "rerank_score": 4.3e-05
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "type": "short_keyword",
+      "question": "CSAPP",
+      "should_answer": true,
+      "expected_post_ids": [
+        14
+      ],
+      "accepted": true,
+      "first_correct_rank": 1,
+      "correct": true,
+      "latency_ms": 442.4,
+      "results": [
+        {
+          "post_id": 14,
+          "score": 0.5535,
+          "rerank_score": 0.9581
+        },
+        {
+          "post_id": 12,
+          "score": 0.2965,
+          "rerank_score": 0.0018
+        },
+        {
+          "post_id": 16,
+          "score": 0.3171,
+          "rerank_score": 0.0003
+        }
+      ],
+      "rerank_ms": 415.4,
+      "candidates": [
+        {
+          "post_id": 14,
+          "score": 0.5535,
+          "rerank_score": 0.958087
+        },
+        {
+          "post_id": 12,
+          "score": 0.2965,
+          "rerank_score": 0.001832
+        },
+        {
+          "post_id": 16,
+          "score": 0.3171,
+          "rerank_score": 0.000298
+        },
+        {
+          "post_id": 19,
+          "score": 0.2984,
+          "rerank_score": 0.000258
+        },
+        {
+          "post_id": 30,
+          "score": 0.3117,
+          "rerank_score": 0.000175
+        },
+        {
+          "post_id": 5,
+          "score": 0.2965,
+          "rerank_score": 0.000169
+        },
+        {
+          "post_id": 24,
+          "score": 0.3045,
+          "rerank_score": 0.000139
+        },
+        {
+          "post_id": 27,
+          "score": 0.2931,
+          "rerank_score": 0.000109
+        },
+        {
+          "post_id": 7,
+          "score": 0.3116,
+          "rerank_score": 8.2e-05
+        },
+        {
+          "post_id": 18,
+          "score": 0.3349,
+          "rerank_score": 6.5e-05
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "type": "short_keyword",
+      "question": "국밥",
+      "should_answer": true,
+      "expected_post_ids": [
+        20
+      ],
+      "accepted": true,
+      "first_correct_rank": 1,
+      "correct": true,
+      "latency_ms": 371.8,
+      "results": [
+        {
+          "post_id": 20,
+          "score": 0.5908,
+          "rerank_score": 0.1963
+        },
+        {
+          "post_id": 12,
+          "score": 0.3801,
+          "rerank_score": 0.0002
+        },
+        {
+          "post_id": 26,
+          "score": 0.3046,
+          "rerank_score": 0.0001
+        }
+      ],
+      "rerank_ms": 342.5,
+      "candidates": [
+        {
+          "post_id": 20,
+          "score": 0.5908,
+          "rerank_score": 0.196292
+        },
+        {
+          "post_id": 12,
+          "score": 0.3801,
+          "rerank_score": 0.000218
+        },
+        {
+          "post_id": 26,
+          "score": 0.3046,
+          "rerank_score": 0.000108
+        },
+        {
+          "post_id": 2,
+          "score": 0.3688,
+          "rerank_score": 9e-05
+        },
+        {
+          "post_id": 16,
+          "score": 0.3445,
+          "rerank_score": 3.4e-05
+        },
+        {
+          "post_id": 11,
+          "score": 0.3139,
+          "rerank_score": 3.4e-05
+        },
+        {
+          "post_id": 13,
+          "score": 0.2999,
+          "rerank_score": 3.3e-05
+        },
+        {
+          "post_id": 6,
+          "score": 0.3449,
+          "rerank_score": 2.9e-05
+        },
+        {
+          "post_id": 28,
+          "score": 0.3068,
+          "rerank_score": 2.7e-05
+        },
+        {
+          "post_id": 23,
+          "score": 0.3152,
+          "rerank_score": 2.5e-05
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "type": "short_keyword",
+      "question": "치킨 야식",
+      "should_answer": true,
+      "expected_post_ids": [
+        12
+      ],
+      "accepted": true,
+      "first_correct_rank": 1,
+      "correct": true,
+      "latency_ms": 304.3,
+      "results": [
+        {
+          "post_id": 12,
+          "score": 0.6538,
+          "rerank_score": 0.8761
+        },
+        {
+          "post_id": 26,
+          "score": 0.3215,
+          "rerank_score": 0.0002
+        },
+        {
+          "post_id": 2,
+          "score": 0.423,
+          "rerank_score": 0.0001
+        }
+      ],
+      "rerank_ms": 276.5,
+      "candidates": [
+        {
+          "post_id": 12,
+          "score": 0.6538,
+          "rerank_score": 0.876104
+        },
+        {
+          "post_id": 26,
+          "score": 0.3215,
+          "rerank_score": 0.000185
+        },
+        {
+          "post_id": 2,
+          "score": 0.423,
+          "rerank_score": 9.5e-05
+        },
+        {
+          "post_id": 6,
+          "score": 0.3911,
+          "rerank_score": 7.3e-05
+        },
+        {
+          "post_id": 20,
+          "score": 0.4209,
+          "rerank_score": 5.8e-05
+        },
+        {
+          "post_id": 28,
+          "score": 0.3563,
+          "rerank_score": 3.3e-05
+        },
+        {
+          "post_id": 30,
+          "score": 0.3303,
+          "rerank_score": 2.3e-05
+        },
+        {
+          "post_id": 23,
+          "score": 0.3514,
+          "rerank_score": 2e-05
+        },
+        {
+          "post_id": 9,
+          "score": 0.3577,
+          "rerank_score": 1.9e-05
+        },
+        {
+          "post_id": 14,
+          "score": 0.3195,
+          "rerank_score": 1.7e-05
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "type": "short_keyword",
+      "question": "거치대 나눔",
+      "should_answer": true,
+      "expected_post_ids": [
+        23
+      ],
+      "accepted": true,
+      "first_correct_rank": 1,
+      "correct": true,
+      "latency_ms": 301.0,
+      "results": [
+        {
+          "post_id": 23,
+          "score": 0.74,
+          "rerank_score": 0.9938
+        },
+        {
+          "post_id": 26,
+          "score": 0.4554,
+          "rerank_score": 0.0016
+        },
+        {
+          "post_id": 3,
+          "score": 0.4071,
+          "rerank_score": 0.0005
+        }
+      ],
+      "rerank_ms": 272.5,
+      "candidates": [
+        {
+          "post_id": 23,
+          "score": 0.74,
+          "rerank_score": 0.993824
+        },
+        {
+          "post_id": 26,
+          "score": 0.4554,
+          "rerank_score": 0.001618
+        },
+        {
+          "post_id": 3,
+          "score": 0.4071,
+          "rerank_score": 0.000488
+        },
+        {
+          "post_id": 9,
+          "score": 0.4288,
+          "rerank_score": 0.000358
+        },
+        {
+          "post_id": 14,
+          "score": 0.3915,
+          "rerank_score": 4.7e-05
+        },
+        {
+          "post_id": 6,
+          "score": 0.4524,
+          "rerank_score": 3.1e-05
+        },
+        {
+          "post_id": 30,
+          "score": 0.4814,
+          "rerank_score": 2.1e-05
+        },
+        {
+          "post_id": 12,
+          "score": 0.3945,
+          "rerank_score": 2e-05
+        },
+        {
+          "post_id": 20,
+          "score": 0.4079,
+          "rerank_score": 1.9e-05
+        },
+        {
+          "post_id": 27,
+          "score": 0.4027,
+          "rerank_score": 1.8e-05
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "type": "paraphrase",
+      "question": "저녁에 조깅 같이 할 사람 있어?",
+      "should_answer": true,
+      "expected_post_ids": [
+        2
+      ],
+      "accepted": true,
+      "first_correct_rank": 1,
+      "correct": true,
+      "latency_ms": 317.7,
+      "results": [
+        {
+          "post_id": 2,
+          "score": 0.6129,
+          "rerank_score": 0.034
+        },
+        {
+          "post_id": 6,
+          "score": 0.5396,
+          "rerank_score": 0.0009
+        },
+        {
+          "post_id": 12,
+          "score": 0.5163,
+          "rerank_score": 0.0001
+        }
+      ],
+      "rerank_ms": 288.4,
+      "candidates": [
+        {
+          "post_id": 2,
+          "score": 0.6129,
+          "rerank_score": 0.034019
+        },
+        {
+          "post_id": 6,
+          "score": 0.5396,
+          "rerank_score": 0.000899
+        },
+        {
+          "post_id": 12,
+          "score": 0.5163,
+          "rerank_score": 8.8e-05
+        },
+        {
+          "post_id": 28,
+          "score": 0.4863,
+          "rerank_score": 7.8e-05
+        },
+        {
+          "post_id": 11,
+          "score": 0.4692,
+          "rerank_score": 3e-05
+        },
+        {
+          "post_id": 16,
+          "score": 0.5056,
+          "rerank_score": 2.5e-05
+        },
+        {
+          "post_id": 20,
+          "score": 0.4648,
+          "rerank_score": 1.8e-05
+        },
+        {
+          "post_id": 30,
+          "score": 0.4161,
+          "rerank_score": 1.8e-05
+        },
+        {
+          "post_id": 23,
+          "score": 0.4282,
+          "rerank_score": 1.8e-05
+        },
+        {
+          "post_id": 26,
+          "score": 0.3992,
+          "rerank_score": 1.6e-05
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "type": "paraphrase",
+      "question": "잠깐 누워서 쉴 만한 가구 내놓은 사람?",
+      "should_answer": true,
+      "expected_post_ids": [
+        26
+      ],
+      "accepted": true,
+      "first_correct_rank": 1,
+      "correct": true,
+      "latency_ms": 490.4,
+      "results": [
+        {
+          "post_id": 26,
+          "score": 0.4622,
+          "rerank_score": 0.0136
+        },
+        {
+          "post_id": 6,
+          "score": 0.4107,
+          "rerank_score": 0.0
+        },
+        {
+          "post_id": 2,
+          "score": 0.3884,
+          "rerank_score": 0.0
+        }
+      ],
+      "rerank_ms": 447.1,
+      "candidates": [
+        {
+          "post_id": 26,
+          "score": 0.4622,
+          "rerank_score": 0.013571
+        },
+        {
+          "post_id": 6,
+          "score": 0.4107,
+          "rerank_score": 3.6e-05
+        },
+        {
+          "post_id": 2,
+          "score": 0.3884,
+          "rerank_score": 3.1e-05
+        },
+        {
+          "post_id": 10,
+          "score": 0.3644,
+          "rerank_score": 2.2e-05
+        },
+        {
+          "post_id": 23,
+          "score": 0.4301,
+          "rerank_score": 2e-05
+        },
+        {
+          "post_id": 11,
+          "score": 0.3755,
+          "rerank_score": 1.9e-05
+        },
+        {
+          "post_id": 3,
+          "score": 0.3456,
+          "rerank_score": 1.7e-05
+        },
+        {
+          "post_id": 9,
+          "score": 0.3485,
+          "rerank_score": 1.6e-05
+        },
+        {
+          "post_id": 30,
+          "score": 0.3652,
+          "rerank_score": 1.6e-05
+        },
+        {
+          "post_id": 19,
+          "score": 0.331,
+          "rerank_score": 1.6e-05
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "type": "paraphrase",
+      "question": "프로그램이 갑자기 죽을 때 원인은 어떻게 찾아?",
+      "should_answer": true,
+      "expected_post_ids": [
+        27
+      ],
+      "accepted": true,
+      "first_correct_rank": 1,
+      "correct": true,
+      "latency_ms": 583.8,
+      "results": [
+        {
+          "post_id": 27,
+          "score": 0.4593,
+          "rerank_score": 0.0001
+        },
+        {
+          "post_id": 1,
+          "score": 0.413,
+          "rerank_score": 0.0
+        },
+        {
+          "post_id": 10,
+          "score": 0.4053,
+          "rerank_score": 0.0
+        }
+      ],
+      "rerank_ms": 548.2,
+      "candidates": [
+        {
+          "post_id": 27,
+          "score": 0.4593,
+          "rerank_score": 0.0001
+        },
+        {
+          "post_id": 1,
+          "score": 0.413,
+          "rerank_score": 2.4e-05
+        },
+        {
+          "post_id": 10,
+          "score": 0.4053,
+          "rerank_score": 2.4e-05
+        },
+        {
+          "post_id": 5,
+          "score": 0.4087,
+          "rerank_score": 2e-05
+        },
+        {
+          "post_id": 8,
+          "score": 0.4148,
+          "rerank_score": 1.8e-05
+        },
+        {
+          "post_id": 16,
+          "score": 0.4434,
+          "rerank_score": 1.7e-05
+        },
+        {
+          "post_id": 24,
+          "score": 0.4101,
+          "rerank_score": 1.7e-05
+        },
+        {
+          "post_id": 18,
+          "score": 0.4028,
+          "rerank_score": 1.7e-05
+        },
+        {
+          "post_id": 19,
+          "score": 0.4096,
+          "rerank_score": 1.6e-05
+        },
+        {
+          "post_id": 22,
+          "score": 0.4041,
+          "rerank_score": 1.6e-05
+        }
+      ]
+    },
+    {
+      "id": "q17",
+      "type": "no_answer",
+      "question": "주말에 자전거 같이 탈 사람?",
+      "should_answer": false,
+      "expected_post_ids": [],
+      "accepted": true,
+      "first_correct_rank": null,
+      "correct": null,
+      "latency_ms": 406.0,
+      "results": [
+        {
+          "post_id": 28,
+          "score": 0.3473,
+          "rerank_score": 0.0001
+        },
+        {
+          "post_id": 2,
+          "score": 0.4564,
+          "rerank_score": 0.0001
+        },
+        {
+          "post_id": 6,
+          "score": 0.436,
+          "rerank_score": 0.0001
+        }
+      ],
+      "rerank_ms": 368.4,
+      "candidates": [
+        {
+          "post_id": 28,
+          "score": 0.3473,
+          "rerank_score": 0.000145
+        },
+        {
+          "post_id": 2,
+          "score": 0.4564,
+          "rerank_score": 0.000129
+        },
+        {
+          "post_id": 6,
+          "score": 0.436,
+          "rerank_score": 0.000109
+        },
+        {
+          "post_id": 12,
+          "score": 0.3449,
+          "rerank_score": 2.7e-05
+        },
+        {
+          "post_id": 11,
+          "score": 0.3761,
+          "rerank_score": 1.7e-05
+        },
+        {
+          "post_id": 5,
+          "score": 0.3308,
+          "rerank_score": 1.7e-05
+        },
+        {
+          "post_id": 21,
+          "score": 0.3259,
+          "rerank_score": 1.7e-05
+        },
+        {
+          "post_id": 23,
+          "score": 0.3807,
+          "rerank_score": 1.6e-05
+        },
+        {
+          "post_id": 30,
+          "score": 0.3735,
+          "rerank_score": 1.6e-05
+        },
+        {
+          "post_id": 16,
+          "score": 0.3746,
+          "rerank_score": 1.6e-05
+        }
+      ]
+    },
+    {
+      "id": "q18",
+      "type": "no_answer",
+      "question": "등산 같이 갈 사람 있어?",
+      "should_answer": false,
+      "expected_post_ids": [],
+      "accepted": true,
+      "first_correct_rank": null,
+      "correct": null,
+      "latency_ms": 507.5,
+      "results": [
+        {
+          "post_id": 2,
+          "score": 0.5123,
+          "rerank_score": 0.0016
+        },
+        {
+          "post_id": 28,
+          "score": 0.4323,
+          "rerank_score": 0.0008
+        },
+        {
+          "post_id": 6,
+          "score": 0.4788,
+          "rerank_score": 0.0002
+        }
+      ],
+      "rerank_ms": 468.6,
+      "candidates": [
+        {
+          "post_id": 2,
+          "score": 0.5123,
+          "rerank_score": 0.001553
+        },
+        {
+          "post_id": 28,
+          "score": 0.4323,
+          "rerank_score": 0.000836
+        },
+        {
+          "post_id": 6,
+          "score": 0.4788,
+          "rerank_score": 0.000199
+        },
+        {
+          "post_id": 12,
+          "score": 0.4263,
+          "rerank_score": 4.7e-05
+        },
+        {
+          "post_id": 10,
+          "score": 0.3808,
+          "rerank_score": 3.8e-05
+        },
+        {
+          "post_id": 11,
+          "score": 0.4156,
+          "rerank_score": 3.2e-05
+        },
+        {
+          "post_id": 20,
+          "score": 0.4158,
+          "rerank_score": 2.4e-05
+        },
+        {
+          "post_id": 16,
+          "score": 0.4561,
+          "rerank_score": 2.2e-05
+        },
+        {
+          "post_id": 30,
+          "score": 0.4004,
+          "rerank_score": 1.8e-05
+        },
+        {
+          "post_id": 23,
+          "score": 0.4006,
+          "rerank_score": 1.7e-05
+        }
+      ]
+    },
+    {
+      "id": "q19",
+      "type": "no_answer",
+      "question": "리액트 상태 관리 어떻게 해?",
+      "should_answer": false,
+      "expected_post_ids": [],
+      "accepted": true,
+      "first_correct_rank": null,
+      "correct": null,
+      "latency_ms": 550.3,
+      "results": [
+        {
+          "post_id": 11,
+          "score": 0.4766,
+          "rerank_score": 0.0006
+        },
+        {
+          "post_id": 27,
+          "score": 0.45,
+          "rerank_score": 0.0
+        },
+        {
+          "post_id": 19,
+          "score": 0.37,
+          "rerank_score": 0.0
+        }
+      ],
+      "rerank_ms": 521.1,
+      "candidates": [
+        {
+          "post_id": 11,
+          "score": 0.4766,
+          "rerank_score": 0.000567
+        },
+        {
+          "post_id": 27,
+          "score": 0.45,
+          "rerank_score": 4.6e-05
+        },
+        {
+          "post_id": 19,
+          "score": 0.37,
+          "rerank_score": 2.2e-05
+        },
+        {
+          "post_id": 1,
+          "score": 0.4037,
+          "rerank_score": 1.9e-05
+        },
+        {
+          "post_id": 30,
+          "score": 0.3831,
+          "rerank_score": 1.8e-05
+        },
+        {
+          "post_id": 25,
+          "score": 0.3715,
+          "rerank_score": 1.7e-05
+        },
+        {
+          "post_id": 13,
+          "score": 0.4143,
+          "rerank_score": 1.7e-05
+        },
+        {
+          "post_id": 17,
+          "score": 0.3904,
+          "rerank_score": 1.7e-05
+        },
+        {
+          "post_id": 2,
+          "score": 0.361,
+          "rerank_score": 1.7e-05
+        },
+        {
+          "post_id": 29,
+          "score": 0.396,
+          "rerank_score": 1.6e-05
+        }
+      ]
+    },
+    {
+      "id": "q20",
+      "type": "no_answer",
+      "question": "기숙사 세탁기 고장 난 거 아는 사람?",
+      "should_answer": false,
+      "expected_post_ids": [],
+      "accepted": true,
+      "first_correct_rank": null,
+      "correct": null,
+      "latency_ms": 566.2,
+      "results": [
+        {
+          "post_id": 2,
+          "score": 0.3768,
+          "rerank_score": 0.0001
+        },
+        {
+          "post_id": 6,
+          "score": 0.3885,
+          "rerank_score": 0.0001
+        },
+        {
+          "post_id": 28,
+          "score": 0.3736,
+          "rerank_score": 0.0
+        }
+      ],
+      "rerank_ms": 534.3,
+      "candidates": [
+        {
+          "post_id": 2,
+          "score": 0.3768,
+          "rerank_score": 5.4e-05
+        },
+        {
+          "post_id": 6,
+          "score": 0.3885,
+          "rerank_score": 5.1e-05
+        },
+        {
+          "post_id": 28,
+          "score": 0.3736,
+          "rerank_score": 4e-05
+        },
+        {
+          "post_id": 23,
+          "score": 0.4271,
+          "rerank_score": 3.2e-05
+        },
+        {
+          "post_id": 1,
+          "score": 0.3695,
+          "rerank_score": 1.7e-05
+        },
+        {
+          "post_id": 27,
+          "score": 0.3976,
+          "rerank_score": 1.7e-05
+        },
+        {
+          "post_id": 30,
+          "score": 0.3708,
+          "rerank_score": 1.7e-05
+        },
+        {
+          "post_id": 20,
+          "score": 0.3794,
+          "rerank_score": 1.6e-05
+        },
+        {
+          "post_id": 13,
+          "score": 0.372,
+          "rerank_score": 1.6e-05
+        },
+        {
+          "post_id": 26,
+          "score": 0.3793,
+          "rerank_score": 1.6e-05
+        }
+      ]
+    }
+  ]
+}
