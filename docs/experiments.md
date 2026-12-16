@@ -97,7 +97,44 @@
 
 ## 2. 공식 MCP SDK 서버
 
-- 목적:
-- SDK 버전:
-- 결과:
-- 달라진 점 / 그대로인 점:
+### 목적
+
+`tools.py`(같은 프로세스에서 함수 호출)와 MCP 서버(프로세스 사이의 프로토콜)의 차이를 확인한다.
+
+### SDK 버전
+
+`mcp` 2.3.0 (Python 3.15.0), MCP Inspector 2.13.0
+
+### 구성
+
+- `mcp_server/server.py`: 저수준 `Server`, stdio 전송. 도구 함수는 `tools.call_tool()`만 호출한다.
+- 저수준 `Server`를 고른 이유: `tools.list_tools()`의 스키마를 그대로 넘기고 입력 검사를 `call_tool()`에 맡기기 위해서다. 공식 문서에 따르면 `MCPServer`는 SDK가 먼저 인자를 검사해서, 잘못된 값이 `call_tool()`까지 가지 않는다(직접 실험하지는 않았다).
+- 대가: `mcp dev`는 `MCPServer`만 지원해서 Inspector를 직접 실행했다.
+
+```bash
+npx -y @modelcontextprotocol/inspector .venv/bin/python mcp_server/server.py
+```
+
+### 결과
+
+`python mcp_server/test_client.py` (서버를 다른 작업 디렉터리에서 띄움)
+
+| 항목 | 결과 |
+|---|---|
+| `list_tools`: 도구 3개 | PASS |
+| `search_posts {"query": "프로세스 스레드"}` | PASS |
+| `get_post {"post_id": 99999}` → `NOT_FOUND` | PASS |
+| `search_posts {"limit": "abc"}` → `INVALID_ARGUMENT` | PASS |
+
+Inspector의 Tools 탭에 도구 3개가 보였고, `get_post`, `search_posts`, `suggest_tags`를 호출해 결과를 받았다.
+
+### 달라진 점 / 그대로인 점
+
+| | `tools.py` 직접 호출 | MCP 서버 |
+|---|---|---|
+| 호출 | 같은 프로세스의 함수 호출 | 별도 프로세스와 stdin/stdout으로 메시지 교환 |
+| 결과 | `{"ok", "tool", "result" 또는 "error"}` dict | 텍스트(JSON)와 `is_error` 표시 |
+| 검색·검증·로그 | `call_tool()` | 그대로 `call_tool()` (`tools.py` 수정 없음) |
+| 새로 신경 쓸 것 | | stdout에 `print` 금지, 경로와 `.env`를 프로젝트 기준으로 잡기, 오래 걸리는 호출은 스레드로 분리, 시작할 때 `tool_logs` 테이블 확인 |
+
+`search_posts`에는 점수 기준이 없어서 0.5 아래의 글도 함께 돌려준다. 관련성 판단은 MCP 클라이언트의 몫이다.
