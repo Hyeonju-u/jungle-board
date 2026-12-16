@@ -34,6 +34,10 @@ Flask (app.py)
                                   │
                                Ollama (로컬)  qwen3:8b (생성), bge-m3 (임베딩, 1024차원)
 SQLite: posts, comments, chunks, tool_logs, agent_runs
+
+외부 MCP 클라이언트 (MCP Inspector 등)
+   │ stdio
+mcp_server/server.py  공식 MCP SDK 서버  ──→  tools.py의 call_tool()
 ```
 
 ### 왜 로컬 모델인가
@@ -62,6 +66,7 @@ SQLite: posts, comments, chunks, tool_logs, agent_runs
 | LLM 친화적 오류 응답 | 오류 코드 6종 + 수정 방법이 담긴 메시지 (LLM이 읽고 재시도 가능) (예: `category는 자유, Q&A, 번개, 중고거래 중 하나여야 합니다. 받은 값: '게임평가'`) |
 | 컨텍스트 토큰 최소화 | 목록 검색은 본문 대신 앞 80자. 상세 조회는 본문 1500자, 댓글 10개 상한 |
 | 호출 로그 | 모든 tool call을 `tool_logs`에 저장 (입력, 성공 여부, 오류, 소요 시간) |
+| 표준 프로토콜 노출 | 같은 tool 3개를 공식 MCP SDK 서버(`mcp_server/server.py`, stdio)로도 노출. 서버는 `call_tool()`만 호출하고, 실패는 `is_error`와 오류 코드·메시지로 전달. Agent는 지금처럼 함수를 직접 호출 |
 
 ### Agent: 자율성 범위 우선
 | 우선순위 | 적용 |
@@ -151,6 +156,16 @@ SQLite: posts, comments, chunks, tool_logs, agent_runs
 | `get_post {"post_id": 9999}` | `NOT_FOUND` |
 | 위 호출 전체 | `tool_logs`에 기록 |
 
+### MCP 서버 (`mcp_server/test_client.py`): 4/4
+공식 SDK 클라이언트가 서버를 별도 프로세스로 띄워 stdio로 호출합니다.
+
+| 호출 | 결과 |
+|---|---|
+| `list_tools` | 도구 3개 |
+| `search_posts {"query": "프로세스 스레드"}` | 정상 |
+| `get_post {"post_id": 99999}` | `NOT_FOUND` 전달 |
+| `search_posts {"limit": "abc"}` | `INVALID_ARGUMENT` 전달 |
+
 ### Agent (`test_agent.py`): 7/7
 | # | 요청 | 유형 | 결과 |
 |---|---|---|---|
@@ -179,7 +194,7 @@ SQLite: posts, comments, chunks, tool_logs, agent_runs
 | 태그 추천이 기존 태그 체계를 모름 | 자주 쓰는 태그 목록을 프롬프트에 제공 |
 | "요즘" 같은 시간 표현 처리 없음 | 날짜 정보를 문서와 검색 조건에 반영 |
 | 게시글을 통한 프롬프트 인젝션 미대응 | 외부 글은 데이터로만 취급하는 구분자·검증 추가 |
-| 외부 MCP 클라이언트 연결용 표준 전송 미구현 | 공식 MCP SDK로 `list_tools`, `call_tool` 노출 |
+| MCP 서버는 로컬 stdio만 지원, Agent는 MCP를 거치지 않음 | HTTP 전송과 인증 추가, Agent를 MCP 클라이언트로 전환 |
 | 로그인·권한 관리 없음 | 과제 범위 밖 |
 
 ---
@@ -209,10 +224,14 @@ python app.py        # http://127.0.0.1:5001
 # 5. 테스트
 python test_tools.py
 python test_agent.py
+python mcp_server/test_client.py   # Ollama 실행과 RAG 색인이 필요
+
+# 6. (선택) MCP Inspector로 직접 호출해 보기 (Node.js 필요, 가상환경이 켜진 상태)
+npx -y @modelcontextprotocol/inspector python mcp_server/server.py
 ```
 
 ## 부록 B. 사용 기술
-Python, Flask, SQLite, HTML/CSS/JavaScript(fetch), NumPy(코사인 유사도), Ollama(`qwen3:8b`, `bge-m3`)
+Python, Flask, SQLite, HTML/CSS/JavaScript(fetch), NumPy(코사인 유사도), MCP Python SDK(`mcp[cli]`), Ollama(`qwen3:8b`, `bge-m3`)
 
 ## 부록 C. 웹 화면
 | 화면 | 기능 |
